@@ -1,0 +1,2518 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#16283c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מפקח בנייה">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316283c'/%3E%3Cpath d='M25 78V42l25-17 25 17v36H58V58H42v20z' fill='%23f5b921'/%3E%3C/svg%3E">
+<title>מפקח בנייה — פרויקטים, דירות וליקויים</title>
+<style>
+:root{
+  --bg:#eef1f5; --card:#ffffff; --card2:#f6f8fa; --ink:#16283c; --muted:#64748a;
+  --line:#d9e1ea; --navy:#16283c; --navy2:#213a56; --amber:#f5b921; --amber-ink:#7a5600;
+  --green:#12805c; --green-bg:#e2f4ec; --red:#c62f3b; --red-bg:#fde8ea;
+  --orange:#c2610a; --orange-bg:#fdf0e0; --blue:#1d6fd1; --blue-bg:#e3eefb;
+  --purple:#6d4fc2; --purple-bg:#ece7fa; --grey-bg:#e8edf2;
+  --shadow:0 1px 3px rgba(22,40,60,.10),0 6px 18px rgba(22,40,60,.06);
+  --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1620; --card:#182635; --card2:#1e3045; --ink:#eef3f8; --muted:#9db0c4;
+    --line:#2c4258; --navy:#0b141f; --navy2:#213a56; --amber:#f5b921; --amber-ink:#ffd35c;
+    --green:#3ecf9a; --green-bg:#12362a; --red:#ff7a86; --red-bg:#3d1a20;
+    --orange:#ffb26b; --orange-bg:#3d2a14; --blue:#7ab5f5; --blue-bg:#17324f;
+    --purple:#b9a5f2; --purple-bg:#2c2450; --grey-bg:#24374c;
+    --shadow:0 1px 3px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  font-size:16px;line-height:1.5;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue)}
+h1,h2,h3{margin:0;line-height:1.25}
+p{margin:0}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;background:var(--navy);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;
+  display:flex;align-items:center;gap:10px;
+}
+.topbar .mark{
+  width:38px;height:38px;flex:0 0 38px;border-radius:10px;background:var(--amber);
+  display:flex;align-items:center;justify-content:center;color:#16283c;font-weight:900;font-size:19px;
+}
+.topbar .titles{flex:1;min-width:0}
+.topbar h1{font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .sub{font-size:12.5px;color:#b9c9da;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{
+  min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.08);color:#fff;font-size:19px;display:inline-flex;
+  align-items:center;justify-content:center;padding:0 12px;text-decoration:none;
+}
+.saved-dot{font-size:12px;color:#9fd8bd;white-space:nowrap}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1060px;margin:0 auto;padding:16px 14px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.card.tap{cursor:pointer}
+.card.tap:active{transform:scale(.995)}
+.row{display:flex;align-items:center;gap:10px}
+.row.wrap2{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.tiny{font-size:12px}
+.bold{font-weight:700}
+.mt{margin-top:12px}.mb{margin-bottom:12px}
+.section-title{font-size:19px;font-weight:800;margin:20px 2px 10px;display:flex;align-items:center;gap:8px}
+.section-title .grow{flex:1}
+.empty{
+  text-align:center;padding:38px 18px;color:var(--muted);
+  background:var(--card);border:1.5px dashed var(--line);border-radius:var(--radius);margin-bottom:14px;
+}
+.empty .big{font-size:40px;margin-bottom:8px}
+.empty h3{color:var(--ink);font-size:18px;margin-bottom:6px}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;box-shadow:var(--shadow);cursor:pointer;min-height:76px}
+.stat .n{font-size:26px;font-weight:900;line-height:1.1}
+.stat .l{font-size:12.5px;color:var(--muted);font-weight:600}
+.stat.red .n{color:var(--red)} .stat.orange .n{color:var(--orange)}
+.stat.purple .n{color:var(--purple)} .stat.green .n{color:var(--green)}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* ---------- buttons & forms ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:46px;padding:10px 18px;border-radius:13px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);font-weight:700;font-size:15px;text-decoration:none;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#16283c}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{background:var(--red-bg);border-color:transparent;color:var(--red)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--blue)}
+.btn.small-btn{min-height:40px;padding:7px 13px;font-size:14px;border-radius:11px}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.55;pointer-events:none}
+.fab-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.fab-row .btn{flex:1;min-width:150px}
+label.f{display:block;margin-bottom:13px}
+label.f>span{display:block;font-weight:700;font-size:14px;margin-bottom:5px}
+label.f>span .hint{font-weight:400;color:var(--muted);font-size:12.5px}
+input[type=text],input[type=search],input[type=tel],input[type=email],input[type=password],
+input[type=date],input[type=number],select,textarea{
+  width:100%;min-height:48px;padding:11px 13px;border:1.5px solid var(--line);
+  border-radius:12px;background:var(--card);font-size:16px;
+}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:transparent}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.searchbar{position:relative;margin-bottom:12px}
+.searchbar input{padding-inline-start:42px;border-radius:14px}
+.searchbar .ic{position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--muted);pointer-events:none}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filters select{width:auto;flex:1;min-width:128px;min-height:44px;font-size:14.5px;padding:8px 10px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:6px 14px;
+  border-radius:999px;border:1.5px solid var(--line);background:var(--card);
+  font-weight:700;font-size:14px;cursor:pointer;
+}
+.chip.on{background:var(--navy2);color:#fff;border-color:var(--navy2)}
+
+/* ---------- badges / progress ---------- */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.b-open{background:var(--red-bg);color:var(--red)}
+.b-progress{background:var(--orange-bg);color:var(--orange)}
+.b-waiting{background:var(--purple-bg);color:var(--purple)}
+.b-done{background:var(--green-bg);color:var(--green)}
+.b-rejected{background:var(--grey-bg);color:var(--muted)}
+.b-sev-low{background:var(--blue-bg);color:var(--blue)}
+.b-sev-med{background:var(--orange-bg);color:var(--orange)}
+.b-sev-high{background:var(--red-bg);color:var(--red)}
+.b-sev-crit{background:var(--red);color:#fff}
+.b-grey{background:var(--grey-bg);color:var(--muted)}
+.b-amber{background:#fdf3d7;color:var(--amber-ink)}
+@media(prefers-color-scheme:dark){.b-amber{background:#3d3410}}
+.progress{height:9px;border-radius:99px;background:var(--grey-bg);overflow:hidden;margin-top:9px}
+.progress>i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+.crumbs{font-size:13px;color:var(--muted);margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.crumbs button{background:none;border:none;color:var(--blue);font-weight:700;padding:6px 2px;min-height:36px;font-size:13.5px}
+.chev{color:var(--muted)}
+
+/* ---------- lists ---------- */
+.list-card{padding:15px 16px}
+.list-card h3{font-size:17px;font-weight:800}
+.meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.meta .m{font-size:13px;color:var(--muted)}
+.apt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:11px;margin-bottom:14px}
+.apt{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);cursor:pointer;text-align:center;min-height:118px}
+.apt .num{font-size:24px;font-weight:900}
+.apt .st{margin-top:7px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:15px}
+.kv dt{color:var(--muted);font-weight:600}
+.kv dd{margin:0;font-weight:600;word-break:break-word}
+.history{border-inline-start:3px solid var(--line);padding-inline-start:14px;margin-top:6px}
+.history .h{position:relative;padding:5px 0;font-size:14px}
+.history .h::before{content:"";position:absolute;inset-inline-start:-19.5px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.history .when{color:var(--muted);font-size:12.5px}
+
+/* ---------- checklist ---------- */
+.check-item{padding:13px 0;border-bottom:1px solid var(--line)}
+.check-item:last-child{border-bottom:none}
+.check-item .txt{font-weight:600}
+.seg{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.seg button{
+  min-height:42px;padding:8px 15px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--card2);font-weight:700;font-size:14px;
+}
+.seg button.on-ok{background:var(--green);border-color:var(--green);color:#fff}
+.seg button.on-bad{background:var(--red);border-color:var(--red);color:#fff}
+.seg button.on-na{background:var(--muted);border-color:var(--muted);color:#fff}
+.seg button.on-skip{background:var(--amber);border-color:var(--amber);color:#16283c}
+.cat-head{font-weight:900;font-size:15px;color:var(--navy2);margin:16px 0 2px;padding-top:6px}
+@media(prefers-color-scheme:dark){.cat-head{color:var(--amber)}}
+.note-input{margin-top:8px;min-height:44px;font-size:15px}
+
+/* ---------- photos ---------- */
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
+.ph{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--card2);aspect-ratio:1}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.ph .tag{position:absolute;bottom:6px;inset-inline-start:6px;background:rgba(10,20,32,.78);color:#fff;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:99px}
+.ph .del{position:absolute;top:5px;inset-inline-end:5px;width:36px;height:36px;border-radius:50%;border:none;background:rgba(198,47,59,.92);color:#fff;font-size:16px;font-weight:800}
+.ph .loading{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);font-size:13px}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(5,10,16,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.lightbox img{max-width:100%;max-height:82vh;border-radius:12px}
+.lightbox .cap{color:#dbe6f2;margin-top:12px;font-size:14px;text-align:center}
+
+/* ---------- bottom nav ---------- */
+.bottomnav{
+  position:fixed;bottom:0;inset-inline:0;z-index:40;background:var(--card);
+  border-top:1px solid var(--line);display:flex;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+.bottomnav button{
+  flex:1;background:none;border:none;min-height:62px;padding:8px 2px 6px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:12.5px;font-weight:700;color:var(--muted);position:relative;
+}
+.bottomnav button .ic{font-size:22px;line-height:1}
+.bottomnav button.on{color:var(--ink)}
+.bottomnav button.on::before{content:"";position:absolute;top:0;width:38px;height:3.5px;border-radius:99px;background:var(--amber)}
+.bottomnav .dot{position:absolute;top:6px;inset-inline-start:calc(50% + 8px);background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+
+/* ---------- modal / toast ---------- */
+.overlay{position:fixed;inset:0;z-index:70;background:rgba(8,16,26,.55);display:flex;align-items:flex-end;justify-content:center}
+.sheet{
+  background:var(--bg);width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;
+  border-radius:22px 22px 0 0;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+@media(min-width:700px){.overlay{align-items:center;padding:20px}.sheet{border-radius:22px}}
+.sheet h2{font-size:20px;font-weight:900;margin-bottom:14px}
+.sheet .close-x{float:inline-end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.export-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:14px 0}
+.export-grid .btn{min-height:64px;font-size:16px;flex-direction:column;gap:2px}
+.export-grid .btn .s{font-size:12px;font-weight:500;opacity:.75}
+#toast{
+  position:fixed;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  inset-inline:16px;z-index:100;display:flex;justify-content:center;pointer-events:none;
+}
+#toast .t{background:var(--navy);color:#fff;padding:13px 20px;border-radius:14px;font-weight:700;box-shadow:var(--shadow);max-width:520px;text-align:center}
+#toast .t.err{background:var(--red)}
+.banner{background:var(--orange-bg);color:var(--orange);border-radius:13px;padding:12px 15px;font-weight:700;margin-bottom:14px;font-size:14.5px}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid var(--line);border-top-color:var(--amber);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-4px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.spinner{animation:none}.progress>i{transition:none}}
+
+.print-preview{background:#fff;color:#16283c;border-radius:14px;padding:20px 16px;border:1px solid var(--line);overflow-x:auto}
+.print-preview h1{font-size:22px;margin-bottom:4px}
+.print-preview h2{font-size:17px;margin:20px 0 8px;border-bottom:2px solid #16283c;padding-bottom:4px}
+.print-preview h3{font-size:15px;margin:14px 0 5px}
+.print-preview table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}
+.print-preview th,.print-preview td{border:1px solid #9db0c4;padding:6px 8px;text-align:right;vertical-align:top}
+.print-preview th{background:#e8edf2}
+.print-preview img{max-width:47%;max-height:300px;border:1px solid #ccc;border-radius:6px;margin:4px}
+.print-preview .defect{border:1px solid #d9e1ea;border-radius:8px;padding:10px 13px;margin-bottom:11px}
+
+/* ---------- print ---------- */
+#printArea{display:none}
+@media print{
+  body{padding:0;background:#fff}
+  .topbar,.bottomnav,.wrap,.overlay,#toast,.lightbox{display:none!important}
+  #printArea{display:block;color:#111;font-size:13.5px}
+  #printArea h1{font-size:23px;margin-bottom:4px}
+  #printArea h2{font-size:17px;margin:20px 0 8px;border-bottom:2px solid #16283c;padding-bottom:4px}
+  #printArea h3{font-size:15px;margin:14px 0 5px}
+  #printArea table{width:100%;border-collapse:collapse;margin:8px 0}
+  #printArea th,#printArea td{border:1px solid #9db0c4;padding:6px 8px;text-align:right;vertical-align:top}
+  #printArea th{background:#e8edf2}
+  #printArea img{max-width:47%;max-height:300px;border:1px solid #ccc;border-radius:6px;margin:4px}
+  #printArea .defect{page-break-inside:avoid;border:1px solid #d9e1ea;border-radius:8px;padding:10px 13px;margin-bottom:11px}
+  @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="icon-btn" id="backBtn" style="display:none" onclick="goBack()" aria-label="חזרה">›</button>
+  <div class="mark" aria-hidden="true">🏗</div>
+  <div class="titles">
+    <h1 id="topTitle">מפקח בנייה</h1>
+    <div class="sub" id="topSub">פרויקטים · בניינים · דירות · ליקויים</div>
+  </div>
+  <span class="saved-dot" id="savedDot" title="הנתונים נשמרים במכשיר זה"></span>
+</header>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<nav class="bottomnav" id="bottomNav"></nav>
+
+<div id="modalRoot"></div>
+<div id="toast"></div>
+<div id="printArea" dir="rtl"></div>
+
+<input type="file" id="cameraInput" accept="image/*" capture="environment" hidden>
+<input type="file" id="galleryInput" accept="image/*" multiple hidden>
+<input type="file" id="importInput" accept="application/json,.json" hidden>
+
+<script>
+"use strict";
+/* ============================================================
+   מפקח בנייה — קובץ עצמאי אחד.
+   כל הנתונים נשמרים במכשיר של מי שפותח את הקובץ (IndexedDB).
+   אין שרת, אין חשבון, אין ספריות חיצוניות. עובד גם בלי אינטרנט.
+   ============================================================ */
+
+/* ---------------- constants ---------------- */
+var DEFECT_STATUSES = [
+  {id:"open",     label:"פתוח",          cls:"b-open",     icon:"🔴"},
+  {id:"progress", label:"בטיפול",        cls:"b-progress", icon:"🟠"},
+  {id:"waiting",  label:"ממתין לאישור",  cls:"b-waiting",  icon:"🟣"},
+  {id:"done",     label:"תוקן ואושר",    cls:"b-done",     icon:"🟢"},
+  {id:"rejected", label:"נדחה",          cls:"b-rejected", icon:"⚪"}
+];
+var SEVERITIES = [
+  {id:"low",  label:"נמוכה",  cls:"b-sev-low"},
+  {id:"med",  label:"בינונית",cls:"b-sev-med"},
+  {id:"high", label:"גבוהה",  cls:"b-sev-high"},
+  {id:"crit", label:"קריטית", cls:"b-sev-crit"}
+];
+var PROJECT_STATUSES = ["פעיל","באחריות בדק","בהמתנה","הסתיים"];
+var APT_STATUSES = ["טרם נבדקה","בבדיקה","ליקויים פתוחים","מוכנה למסירה","נמסרה"];
+var CATEGORIES = ["רטיבות ואיטום","אינסטלציה","חשמל","ריצוף וחיפוי","טיח וצבע","דלתות וחלונות",
+  "אלומיניום וזכוכית","מיזוג אוויר","נגרות ומטבח","סדקים וקונסטרוקציה","בטיחות","שטחים משותפים","אחר"];
+var ROOMS = ["סלון","מטבח","חדר שינה הורים","חדר שינה","חדר רחצה הורים","חדר רחצה","שירותי אורחים",
+  "מרפסת","ממ״ד","מסדרון","כניסה","חדר כביסה","גג","חניה","מחסן","לובי / שטח משותף","כללי"];
+
+var TEMPLATES = [
+  {id:"delivery", name:"בדיקת מסירת דירה", icon:"🔑", items:[
+    ["כניסה ודלתות","דלת כניסה: נעילה, צירים, אטימה וגימור"],
+    ["כניסה ודלתות","דלתות פנים: פתיחה/סגירה, ידיות, משקופים"],
+    ["חלונות ואלומיניום","חלונות: פתיחה, נעילה, אטימה, זכוכית ללא שריטות"],
+    ["חלונות ואלומיניום","תריסים חשמליים / ידניים תקינים"],
+    ["ריצוף וחיפוי","ריצוף: שברים, סדקים, חללים מתחת לאריחים, שיפועים"],
+    ["ריצוף וחיפוי","חיפוי קירות בחדרי רחצה: שלם, מיושר, רובה מלאה"],
+    ["טיח וצבע","קירות ותקרות: סדקים, כתמים, צבע אחיד"],
+    ["חשמל","שקעים ומתגים: תקינים, מיושרים, ללא נזק"],
+    ["חשמל","לוח חשמל: סימון מעגלים, מפסק פחת תקין"],
+    ["חשמל","תאורה בכל החדרים פועלת"],
+    ["אינסטלציה","ברזים ומקלחות: זרימה, נזילות, לחץ מים"],
+    ["אינסטלציה","אסלות וכיורים: הדחה, נזילות, חיבור לביוב"],
+    ["אינסטלציה","ניקוזים: זרימה תקינה, ללא ריח, מכסים במקום"],
+    ["רטיבות ואיטום","סימני רטיבות בקירות, תקרות וסביב חלונות"],
+    ["רטיבות ואיטום","איטום סביב אמבטיה/מקלחון ובמרפסת"],
+    ["מטבח","ארונות מטבח: דלתות, מגירות, גימור"],
+    ["מטבח","משטח עבודה וכיור: שלמים, אטומים"],
+    ["מיזוג","מזגן/מיני־מרכזי: קירור, ניקוז, שלט"],
+    ["מרפסת","מעקה מרפסת יציב ובגובה תקני"],
+    ["מרפסת","ריצוף מרפסת ושיפוע לניקוז"],
+    ["ממ״ד","דלת וחלון ממ״ד תקינים, אטימה"],
+    ["כללי","מפתחות, שלטים וקודים נמסרו"],
+    ["כללי","מוני מים וחשמל צולמו ותועדו"]
+  ]},
+  {id:"bedek", name:"בדיקת בדק / אחריות", icon:"🛠", items:[
+    ["רטיבות","רטיבות בקירות חוץ / תקרות"],
+    ["רטיבות","נזילות מצנרת או מאביזרים"],
+    ["סדקים","סדקים בקירות ובתקרות"],
+    ["ריצוף","אריחים רופפים, שבורים או חלולים"],
+    ["צבע","קילופי צבע / טיח מתפורר"],
+    ["דלתות וחלונות","דלתות/חלונות שאינם נסגרים כראוי"],
+    ["חשמל","תקלות חשמל, שקעים או מתגים"],
+    ["אינסטלציה","סתימות, ריחות ביוב, לחץ מים"],
+    ["איטום","חדירת מים מחלונות / מרפסת / גג"],
+    ["כללי","ליקויים נוספים שדווחו על ידי הדייר"]
+  ]},
+  {id:"wet", name:"רטיבות ואינסטלציה", icon:"💧", items:[
+    ["רטיבות","מיפוי כתמי רטיבות ומועד הופעתם"],
+    ["רטיבות","בדיקת לחות בקיר (מד לחות)"],
+    ["אינסטלציה","בדיקת לחץ בצנרת מים"],
+    ["אינסטלציה","חיבורי כיורים, אסלות ומקלחות"],
+    ["אינסטלציה","קווי ניקוז ושיפועים"],
+    ["איטום","איטום חדרי רחצה ומרפסות"],
+    ["איטום","איטום סביב צנרת חודרת"],
+    ["גג","איטום גג וניקוזי גג"]
+  ]},
+  {id:"electric", name:"חשמל ובטיחות", icon:"⚡", items:[
+    ["חשמל","לוח חשמל: סימונים, הארקה, פחת"],
+    ["חשמל","שקעים: קוטביות והארקה"],
+    ["בטיחות","מעקות: יציבות וגובה"],
+    ["בטיחות","גלאי עשן / מערכות כיבוי"],
+    ["בטיחות","תאורת חירום ושילוט"],
+    ["בטיחות","דלתות אש נסגרות כראוי"],
+    ["כללי","סכנות חשופות: חוטים, פתחים, קצוות חדים"]
+  ]},
+  {id:"finishes", name:"גמרים וריצוף", icon:"🎨", items:[
+    ["ריצוף","מישוריות ריצוף ומעברים"],
+    ["ריצוף","רובה ופוגות מלאות ואחידות"],
+    ["חיפוי","חיפוי קירות: יישור וחיתוכים"],
+    ["טיח וצבע","גימור טיח וצבע, פינות"],
+    ["נגרות","ארונות, דלתות ומגירות"],
+    ["שיש ומשטחים","משטחי שיש: סדקים וחיבורים"],
+    ["אלומיניום","פרופילים, אטמים וזכוכית"]
+  ]},
+  {id:"common", name:"שטחים משותפים ובניין", icon:"🏢", items:[
+    ["לובי","לובי כניסה: ריצוף, תאורה, דלתות"],
+    ["מעלית","מעלית: פעולה, תאורה, תקשורת חירום"],
+    ["חדר מדרגות","מדרגות, מעקות ותאורת חירום"],
+    ["חניה","חניון: סימונים, ניקוז, תאורה, אוורור"],
+    ["גג","גג: איטום, ניקוז, מעקות, ציוד"],
+    ["חזית","חזיתות: חיפוי, סדקים, איטום"],
+    ["מערכות","חדרי מכונות, משאבות ומאגרי מים"],
+    ["חצר","פיתוח, גינון, שבילים ותאורת חוץ"]
+  ]}
+];
+
+/* local (offline) tagging suggestions */
+var TAG_RULES = [
+  {k:["רטיבות","רטוב","כתם","עובש"], cat:"רטיבות ואיטום", tags:["רטיבות"], sev:"high"},
+  {k:["נזילה","נוזל","דליפה","מטפטף"], cat:"אינסטלציה", tags:["נזילה"], sev:"high"},
+  {k:["סתימה","סתום","ביוב","ריח"], cat:"אינסטלציה", tags:["ניקוז"], sev:"med"},
+  {k:["סדק","שבר בקיר"], cat:"סדקים וקונסטרוקציה", tags:["סדק"], sev:"med"},
+  {k:["אריח","ריצוף","קרמיקה","חלול"], cat:"ריצוף וחיפוי", tags:["ריצוף"], sev:"med"},
+  {k:["צבע","קילוף","טיח"], cat:"טיח וצבע", tags:["גמר"], sev:"low"},
+  {k:["שקע","מתג","חשמל","חוט חשוף","קצר"], cat:"חשמל", tags:["חשמל"], sev:"high"},
+  {k:["דלת","ציר","ידית","מנעול"], cat:"דלתות וחלונות", tags:["דלת"], sev:"med"},
+  {k:["חלון","תריס","זכוכית","אלומיניום"], cat:"אלומיניום וזכוכית", tags:["חלון"], sev:"med"},
+  {k:["מזגן","מיזוג","קירור"], cat:"מיזוג אוויר", tags:["מיזוג"], sev:"med"},
+  {k:["מעקה","בטיחות","סכנה","נפילה"], cat:"בטיחות", tags:["בטיחות"], sev:"crit"},
+  {k:["איטום","חדירת מים","גשם"], cat:"רטיבות ואיטום", tags:["איטום"], sev:"high"},
+  {k:["ארון","מטבח","מגירה","שיש"], cat:"נגרות ומטבח", tags:["נגרות"], sev:"low"}
+];
+
+/* ---------------- state ---------------- */
+var state = {projects:[],buildings:[],apartments:[],reports:[],defects:[],people:[]};
+var settings = {inspector:"",company:"",phone:"",geminiKey:"",geminiModel:"gemini-2.0-flash"};
+var view = {name:"home"};
+var navStack = [];
+var defectFilter = {q:"",status:"",severity:"",assignee:"",projectId:"",overdueOnly:false};
+var projectFilter = {q:"",status:""};
+var searchQ = "";
+var currentScope = {type:"all",id:""};
+var pendingPhoto = null;
+var pendingConfirm = null;
+var photoURLCache = {};
+var printPreviewHTML = "";
+var storageOK = true;
+
+/* ---------------- utils ---------------- */
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(p){return (p||"id")+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)}
+function todayISO(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtDate(iso){
+  if(!iso) return "—";
+  var p=String(iso).slice(0,10).split("-");
+  if(p.length!==3) return esc(iso);
+  return p[2]+"."+p[1]+"."+p[0];
+}
+function fmtDateTime(ts){
+  if(!ts) return "—";
+  var d=new Date(ts);
+  return d.toLocaleDateString("he-IL")+" "+d.toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
+}
+function isOverdue(d){return d.dueDate && d.dueDate<todayISO() && d.status!=="done" && d.status!=="rejected"}
+function statusOf(id){return DEFECT_STATUSES.find(function(s){return s.id===id})||DEFECT_STATUSES[0]}
+function sevOf(id){return SEVERITIES.find(function(s){return s.id===id})||SEVERITIES[1]}
+function statusBadge(d){
+  var s=statusOf(d.status);
+  return '<span class="badge '+s.cls+'">'+s.icon+" "+s.label+"</span>"+
+    (isOverdue(d)?' <span class="badge b-sev-crit">⏰ באיחור</span>':"");
+}
+function sevBadge(d){var s=sevOf(d.severity);return '<span class="badge '+s.cls+'">חומרה: '+s.label+"</span>"}
+function toast(msg,isErr){
+  var t=$("#toast");
+  t.innerHTML='<div class="t'+(isErr?" err":"")+'">'+esc(msg)+"</div>";
+  clearTimeout(toast._h);
+  toast._h=setTimeout(function(){t.innerHTML=""},3800);
+}
+function downloadBlob(blob,name){
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(url)},4000);
+}
+function shareOrDownload(blob,name){
+  try{
+    var file=new File([blob],name,{type:blob.type});
+    if(navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file],title:name}).catch(function(e){
+        if(e && e.name!=="AbortError") downloadBlob(blob,name);
+      });
+      return;
+    }
+  }catch(e){/* fall through */}
+  downloadBlob(blob,name);
+  toast("הקובץ ירד למכשיר");
+}
+function safeName(s){
+  return String(s||"דוח").replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g,"-").slice(0,60)||"דוח";
+}
+
+/* ---------------- IndexedDB ---------------- */
+var dbPromise=null;
+function openDB(){
+  if(dbPromise) return dbPromise;
+  dbPromise=new Promise(function(resolve,reject){
+    if(!window.indexedDB){reject(new Error("no-idb"));return}
+    var req=indexedDB.open("inspector-standalone-v1",1);
+    req.onupgradeneeded=function(){
+      var db=req.result;
+      if(!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+      if(!db.objectStoreNames.contains("photos")) db.createObjectStore("photos",{keyPath:"id"});
+    };
+    req.onsuccess=function(){resolve(req.result)};
+    req.onerror=function(){reject(req.error)};
+  });
+  return dbPromise;
+}
+function idbTx(store,mode,fn){
+  return openDB().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction(store,mode);
+      var req=fn(tx.objectStore(store));
+      tx.oncomplete=function(){resolve(req?req.result:undefined)};
+      tx.onerror=function(){reject(tx.error)};
+      tx.onabort=function(){reject(tx.error||new Error("abort"))};
+    });
+  });
+}
+function kvGet(k){return idbTx("kv","readonly",function(s){return s.get(k)})}
+function kvPut(k,v){return idbTx("kv","readwrite",function(s){return s.put(v,k)})}
+function photoPut(rec){return idbTx("photos","readwrite",function(s){return s.put(rec)})}
+function photoGet(id){return idbTx("photos","readonly",function(s){return s.get(id)})}
+function photoDel(id){return idbTx("photos","readwrite",function(s){return s.delete(id)})}
+function photosAll(){return idbTx("photos","readonly",function(s){return s.getAll()})}
+
+var saveTimer=null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(function(){
+    kvPut("state",JSON.parse(JSON.stringify(state))).then(function(){
+      var el=$("#savedDot"); if(el) el.textContent="✓ נשמר";
+    }).catch(function(){
+      storageOK=false;
+      var el=$("#savedDot"); if(el) el.textContent="⚠ לא נשמר";
+      toast("השמירה במכשיר נכשלה — ייצא גיבוי מההגדרות",true);
+    });
+  },250);
+}
+function saveSettings(){
+  kvPut("settings",JSON.parse(JSON.stringify(settings))).catch(function(){});
+}
+
+/* ---------------- lookups ---------------- */
+function getProject(id){return state.projects.find(function(p){return p.id===id})}
+function getBuilding(id){return state.buildings.find(function(b){return b.id===id})}
+function getApartment(id){return state.apartments.find(function(a){return a.id===id})}
+function getReport(id){return state.reports.find(function(r){return r.id===id})}
+function getDefect(id){return state.defects.find(function(d){return d.id===id})}
+function buildingsOf(pid){return state.buildings.filter(function(b){return b.projectId===pid})}
+function apartmentsOf(bid){return state.apartments.filter(function(a){return a.buildingId===bid})
+  .sort(function(x,y){return String(x.number).localeCompare(String(y.number),"he",{numeric:true})})}
+function defectsOfApartment(aid){return state.defects.filter(function(d){return d.apartmentId===aid})}
+function defectsOfBuilding(bid){
+  var ids=apartmentsOf(bid).map(function(a){return a.id});
+  return state.defects.filter(function(d){return ids.indexOf(d.apartmentId)>=0});
+}
+function defectsOfProject(pid){
+  var bids=buildingsOf(pid).map(function(b){return b.id});
+  var aids=state.apartments.filter(function(a){return bids.indexOf(a.buildingId)>=0}).map(function(a){return a.id});
+  return state.defects.filter(function(d){return aids.indexOf(d.apartmentId)>=0});
+}
+function apartmentPath(a){
+  if(!a) return "";
+  var b=getBuilding(a.buildingId), p=b?getProject(b.projectId):null;
+  return [p?p.name:"", b?b.name:"", "דירה "+a.number].filter(Boolean).join(" · ");
+}
+function counts(list){
+  var c={total:list.length,open:0,progress:0,waiting:0,done:0,rejected:0,overdue:0};
+  list.forEach(function(d){ if(c[d.status]!=null)c[d.status]++; if(isOverdue(d))c.overdue++; });
+  c.active=c.open+c.progress+c.waiting;
+  c.pct=c.total?Math.round((c.done+c.rejected)/c.total*100):0;
+  return c;
+}
+function countsLine(c){
+  if(!c.total) return '<span class="m">אין ליקויים</span>';
+  return '<span class="badge b-open">טרם טופלו '+c.active+'</span>'+
+    (c.waiting?'<span class="badge b-waiting">ממתינים לאישור '+c.waiting+"</span>":"")+
+    (c.overdue?'<span class="badge b-sev-crit">באיחור '+c.overdue+"</span>":"")+
+    '<span class="badge b-done">טופלו '+c.done+"/"+c.total+"</span>";
+}
+
+/* ---------------- navigation ---------------- */
+function go(v,push){
+  if(push!==false) navStack.push(JSON.parse(JSON.stringify(view)));
+  view=v; render(); window.scrollTo(0,0);
+}
+function goBack(){
+  view=navStack.pop()||{name:"home"};
+  render(); window.scrollTo(0,0);
+}
+function goTab(name){
+  navStack=[]; view={name:name}; render(); window.scrollTo(0,0);
+}
+function topInfo(){
+  var t="מפקח בנייה", s="פרויקטים · בניינים · דירות · ליקויים";
+  if(view.name==="defects"){t="ליקויים";s="מעקב, שיוך ואישור תיקון"}
+  if(view.name==="search"){t="חיפוש";s="פרויקט, דירה או ליקוי"}
+  if(view.name==="settings"){t="הגדרות";s="פרטים, גיבוי ומפתח AI אישי"}
+  if(view.name==="print"){t="תצוגת הדפסה / PDF";s="כך ייראה הדוח המודפס"}
+  if(view.name==="project"){var p=getProject(view.id); if(p){t=p.name;s=(p.address||"")+(p.client?" · "+p.client:"")}}
+  if(view.name==="building"){var b=getBuilding(view.id); if(b){var pp=getProject(b.projectId);t=b.name;s=pp?pp.name:""}}
+  if(view.name==="apartment"){var a=getApartment(view.id); if(a){t="דירה "+a.number;s=apartmentPath(a)}}
+  if(view.name==="report"){var r=getReport(view.id); if(r){t=r.templateName;var ra=getApartment(r.apartmentId);s=ra?apartmentPath(ra):""}}
+  if(view.name==="defect"){var d=getDefect(view.id); if(d){t=d.title||"ליקוי";var da=getApartment(d.apartmentId);s=da?apartmentPath(da):""}}
+  return {t:t,s:s};
+}
+function renderNav(){
+  var c=counts(state.defects);
+  var cur=view.name;
+  var tabs=[
+    {name:"home",icon:"🏗",label:"פרויקטים",on:["home","project","building","apartment","report"].indexOf(cur)>=0},
+    {name:"defects",icon:"🔧",label:"ליקויים",on:["defects","defect"].indexOf(cur)>=0,badge:c.overdue||0},
+    {name:"search",icon:"🔍",label:"חיפוש",on:cur==="search"},
+    {name:"settings",icon:"⚙️",label:"הגדרות",on:cur==="settings"}
+  ];
+  $("#bottomNav").innerHTML=tabs.map(function(t){
+    return '<button class="'+(t.on?"on":"")+'" onclick="goTab(\''+t.name+'\')">'+
+      (t.badge?'<span class="dot">'+t.badge+"</span>":"")+
+      '<span class="ic">'+t.icon+'</span>'+t.label+"</button>";
+  }).join("");
+}
+function render(){
+  var info=topInfo();
+  $("#topTitle").textContent=info.t;
+  $("#topSub").textContent=info.s;
+  $("#backBtn").style.display=navStack.length?"inline-flex":"none";
+  renderNav();
+  var html="";
+  if(view.name==="home") html=viewHome();
+  else if(view.name==="project") html=viewProject(view.id);
+  else if(view.name==="building") html=viewBuilding(view.id);
+  else if(view.name==="apartment") html=viewApartment(view.id);
+  else if(view.name==="report") html=viewReport(view.id);
+  else if(view.name==="defects") html=viewDefects();
+  else if(view.name==="defect") html=viewDefect(view.id);
+  else if(view.name==="search") html=viewSearch();
+  else if(view.name==="settings") html=viewSettings();
+  else if(view.name==="print") html=viewPrint();
+  $("#app").innerHTML=html;
+  hydratePhotos($("#app"));
+  var q=$("#defectQ"); if(q && defectFilter.q && document.activeElement!==q){/* keep */}
+}
+
+/* ---------------- home / projects ---------------- */
+function viewHome(){
+  var c=counts(state.defects);
+  var h="";
+  if(!storageOK) h+='<div class="banner">⚠ האחסון במכשיר חסום כאן. פתח את הקובץ בדפדפן (Safari/Chrome) כדי שהנתונים יישמרו, וייצא גיבוי מההגדרות.</div>';
+  h+='<div class="stats">'+
+    '<div class="stat red" onclick="filterDefectsGo(\'open\')"><div class="n">'+c.open+'</div><div class="l">ליקויים פתוחים</div></div>'+
+    '<div class="stat orange" onclick="filterDefectsGo(\'progress\')"><div class="n">'+c.progress+'</div><div class="l">בטיפול</div></div>'+
+    '<div class="stat purple" onclick="filterDefectsGo(\'waiting\')"><div class="n">'+c.waiting+'</div><div class="l">ממתינים לאישור</div></div>'+
+    '<div class="stat green" onclick="filterDefectsGo(\'done\')"><div class="n">'+c.done+'</div><div class="l">תוקנו ואושרו</div></div>'+
+  "</div>";
+  if(c.overdue) h+='<div class="banner" style="cursor:pointer" onclick="filterOverdueGo()">⏰ '+c.overdue+' ליקויים עברו את תאריך היעד — לחץ לצפייה</div>';
+  h+='<div class="fab-row">'+
+    '<button class="btn amber" onclick="projectForm()">＋ פרויקט חדש</button>'+
+    '<button class="btn" onclick="defectForm()">＋ ליקוי חדש</button>'+
+    '<button class="btn" onclick="openExport(\'all\',\'\')">📤 ייצוא / שיתוף</button>'+
+  "</div>";
+  h+='<div class="searchbar"><span class="ic">🔍</span>'+
+    '<input type="search" placeholder="חיפוש פרויקט…" value="'+esc(projectFilter.q)+'" oninput="projectFilter.q=this.value;renderKeepFocus(this)"></div>';
+  h+='<div class="filters"><select onchange="projectFilter.status=this.value;render()">'+
+    '<option value="">כל הסטטוסים</option>'+
+    PROJECT_STATUSES.map(function(s){return '<option '+(projectFilter.status===s?"selected":"")+">"+s+"</option>"}).join("")+
+    "</select></div>";
+  var list=state.projects.filter(function(p){
+    var q=projectFilter.q.trim();
+    if(projectFilter.status && p.status!==projectFilter.status) return false;
+    if(q && (p.name+" "+(p.address||"")+" "+(p.client||"")).indexOf(q)<0) return false;
+    return true;
+  });
+  h+='<h2 class="section-title">פרויקטים <span class="muted small">('+list.length+")</span></h2>";
+  if(!state.projects.length){
+    h+='<div class="empty"><div class="big">🏗</div><h3>אין עדיין פרויקטים</h3>'+
+      '<p>צור פרויקט ראשון, הוסף בניין ודירות,<br>והתחל בדיקות וליקויים מהשטח.</p>'+
+      '<p class="mt"><button class="btn amber" onclick="projectForm()">＋ פרויקט חדש</button></p></div>';
+  }else if(!list.length){
+    h+='<div class="empty"><h3>לא נמצא פרויקט</h3><p>נסה חיפוש או סינון אחר.</p></div>';
+  }else{
+    h+=list.map(function(p){
+      var bs=buildingsOf(p.id);
+      var aptCount=state.apartments.filter(function(a){return bs.some(function(b){return b.id===a.buildingId})}).length;
+      var dc=counts(defectsOfProject(p.id));
+      return '<div class="card tap list-card" onclick="go({name:\'project\',id:\''+p.id+'\'})">'+
+        '<div class="row"><h3 class="grow">'+esc(p.name)+'</h3><span class="badge b-amber">'+esc(p.status||"פעיל")+"</span></div>"+
+        (p.address||p.client?'<div class="muted small mt" style="margin-top:4px">'+esc([p.address,p.client].filter(Boolean).join(" · "))+"</div>":"")+
+        '<div class="meta"><span class="m">🏢 '+bs.length+' בניינים</span><span class="m">🚪 '+aptCount+' דירות</span>'+countsLine(dc)+"</div>"+
+        (dc.total?'<div class="progress"><i style="width:'+dc.pct+'%"></i></div><div class="tiny muted" style="margin-top:4px">'+dc.pct+"% מהליקויים טופלו</div>":"")+
+      "</div>";
+    }).join("");
+  }
+  return h;
+}
+function renderKeepFocus(el){
+  var id=el.id, val=el.value, pos=el.selectionStart;
+  render();
+  var inputs=document.querySelectorAll("input[type=search]");
+  for(var i=0;i<inputs.length;i++){
+    if(inputs[i].value===val){inputs[i].focus();try{inputs[i].setSelectionRange(pos,pos)}catch(e){}break}
+  }
+}
+function filterDefectsGo(status){
+  defectFilter={q:"",status:status,severity:"",assignee:"",projectId:"",overdueOnly:false};
+  goTab("defects");
+}
+function filterOverdueGo(){
+  defectFilter={q:"",status:"",severity:"",assignee:"",projectId:"",overdueOnly:true};
+  goTab("defects");
+}
+
+/* ---------------- project ---------------- */
+function viewProject(pid){
+  var p=getProject(pid);
+  if(!p) return '<div class="empty"><h3>הפרויקט לא נמצא</h3></div>';
+  var dc=counts(defectsOfProject(pid));
+  var bs=buildingsOf(pid);
+  var h='<div class="crumbs"><button onclick="goTab(\'home\')">פרויקטים</button><span class="chev">‹</span><span>'+esc(p.name)+"</span></div>";
+  h+='<div class="card"><div class="row wrap2"><h2 class="grow" style="font-size:21px;font-weight:900">'+esc(p.name)+'</h2>'+
+    '<span class="badge b-amber">'+esc(p.status||"פעיל")+"</span></div>";
+  h+='<dl class="kv mt">'+
+    (p.address?"<dt>כתובת</dt><dd>"+esc(p.address)+"</dd>":"")+
+    (p.client?"<dt>יזם / לקוח</dt><dd>"+esc(p.client)+"</dd>":"")+
+    "<dt>ליקויים</dt><dd>"+dc.total+" · טרם טופלו "+dc.active+" · טופלו "+dc.done+
+      (dc.overdue?' · <span style="color:var(--red)">באיחור '+dc.overdue+"</span>":"")+"</dd>"+
+    (p.notes?"<dt>הערות</dt><dd>"+esc(p.notes)+"</dd>":"")+
+  "</dl>";
+  if(dc.total) h+='<div class="progress"><i style="width:'+dc.pct+'%"></i></div><div class="tiny muted" style="margin-top:4px">'+dc.pct+"% טופלו</div>";
+  h+='<div class="row wrap2 mt">'+
+    '<button class="btn small-btn" onclick="projectForm(\''+p.id+'\')">✏️ עריכה</button>'+
+    '<button class="btn small-btn" onclick="openExport(\'project\',\''+p.id+'\')">📤 ייצוא פרויקט</button>'+
+    '<button class="btn small-btn" onclick="projectDefects(\''+p.id+'\')">🔧 כל הליקויים</button>'+
+    '<button class="btn small-btn danger" onclick="deleteProject(\''+p.id+'\')">מחיקה</button>'+
+  "</div></div>";
+  h+='<h2 class="section-title"><span class="grow">בניינים ('+bs.length+')</span>'+
+    '<button class="btn amber small-btn" onclick="buildingForm(\''+p.id+'\')">＋ בניין</button></h2>';
+  if(!bs.length){
+    h+='<div class="empty"><div class="big">🏢</div><h3>אין בניינים בפרויקט</h3><p>הוסף בניין, ואז את הדירות שבו.</p></div>';
+  }else{
+    h+=bs.map(function(b){
+      var apts=apartmentsOf(b.id), bc=counts(defectsOfBuilding(b.id));
+      return '<div class="card tap list-card" onclick="go({name:\'building\',id:\''+b.id+'\'})">'+
+        '<div class="row"><h3 class="grow">🏢 '+esc(b.name)+'</h3><span class="chev">‹</span></div>'+
+        (b.address?'<div class="muted small">'+esc(b.address)+"</div>":"")+
+        '<div class="meta"><span class="m">🚪 '+apts.length+" דירות</span>"+countsLine(bc)+"</div></div>";
+    }).join("");
+  }
+  return h;
+}
+function projectDefects(pid){
+  defectFilter={q:"",status:"",severity:"",assignee:"",projectId:pid,overdueOnly:false};
+  go({name:"defects"});
+}
+
+/* ---------------- building ---------------- */
+function viewBuilding(bid){
+  var b=getBuilding(bid);
+  if(!b) return '<div class="empty"><h3>הבניין לא נמצא</h3></div>';
+  var p=getProject(b.projectId);
+  var apts=apartmentsOf(bid), bc=counts(defectsOfBuilding(bid));
+  var h='<div class="crumbs"><button onclick="goTab(\'home\')">פרויקטים</button><span class="chev">‹</span>'+
+    (p?'<button onclick="go({name:\'project\',id:\''+p.id+'\'})">'+esc(p.name)+"</button><span class=\"chev\">‹</span>":"")+
+    "<span>"+esc(b.name)+"</span></div>";
+  h+='<div class="card"><div class="row wrap2"><h2 class="grow" style="font-size:21px;font-weight:900">🏢 '+esc(b.name)+"</h2></div>"+
+    '<div class="meta"><span class="m">🚪 '+apts.length+" דירות</span>"+countsLine(bc)+"</div>"+
+    '<div class="row wrap2 mt">'+
+    '<button class="btn small-btn" onclick="buildingForm(\''+b.projectId+"','"+b.id+'\')">✏️ עריכה</button>'+
+    '<button class="btn small-btn" onclick="bulkApartmentsForm(\''+b.id+'\')">＋ הוספת דירות בטווח</button>'+
+    '<button class="btn small-btn" onclick="openExport(\'building\',\''+b.id+'\')">📤 ייצוא</button>'+
+    '<button class="btn small-btn danger" onclick="deleteBuilding(\''+b.id+'\')">מחיקה</button>'+
+    "</div></div>";
+  h+='<h2 class="section-title"><span class="grow">דירות ('+apts.length+')</span>'+
+    '<button class="btn amber small-btn" onclick="apartmentForm(\''+b.id+'\')">＋ דירה</button></h2>';
+  if(!apts.length){
+    h+='<div class="empty"><div class="big">🚪</div><h3>אין דירות בבניין</h3>'+
+      '<p>הוסף דירה אחת, או טווח דירות בבת אחת (למשל 1–24).</p></div>';
+  }else{
+    h+='<div class="apt-grid">'+apts.map(function(a){
+      var ac=counts(defectsOfApartment(a.id));
+      var badge=ac.active?'<span class="badge b-open">'+ac.active+" טרם טופלו</span>":
+        (ac.total?'<span class="badge b-done">✓ טופל הכול</span>':'<span class="badge b-grey">אין ליקויים</span>');
+      return '<div class="apt" onclick="go({name:\'apartment\',id:\''+a.id+'\'})">'+
+        '<div class="num">'+esc(a.number)+"</div>"+
+        '<div class="muted small">'+(a.floor!==""&&a.floor!=null?"קומה "+esc(a.floor):"")+
+          (a.rooms?" · "+esc(a.rooms)+" חד׳":"")+"</div>"+
+        '<div class="st">'+badge+"</div>"+
+        (a.status?'<div class="tiny muted" style="margin-top:5px">'+esc(a.status)+"</div>":"")+
+      "</div>";
+    }).join("")+"</div>";
+  }
+  return h;
+}
+
+/* ---------------- apartment ---------------- */
+function viewApartment(aid){
+  var a=getApartment(aid);
+  if(!a) return '<div class="empty"><h3>הדירה לא נמצאה</h3></div>';
+  var b=getBuilding(a.buildingId), p=b?getProject(b.projectId):null;
+  var defs=defectsOfApartment(aid).slice().sort(defectSort);
+  var dc=counts(defs);
+  var reports=state.reports.filter(function(r){return r.apartmentId===aid})
+    .sort(function(x,y){return (y.createdAt||0)-(x.createdAt||0)});
+  var h='<div class="crumbs"><button onclick="goTab(\'home\')">פרויקטים</button><span class="chev">‹</span>'+
+    (p?'<button onclick="go({name:\'project\',id:\''+p.id+'\'})">'+esc(p.name)+"</button><span class=\"chev\">‹</span>":"")+
+    (b?'<button onclick="go({name:\'building\',id:\''+b.id+'\'})">'+esc(b.name)+"</button><span class=\"chev\">‹</span>":"")+
+    "<span>דירה "+esc(a.number)+"</span></div>";
+  h+='<div class="card"><div class="row wrap2"><h2 class="grow" style="font-size:22px;font-weight:900">דירה '+esc(a.number)+"</h2>"+
+    (a.status?'<span class="badge b-amber">'+esc(a.status)+"</span>":"")+"</div>"+
+    '<dl class="kv mt">'+
+    (a.floor!==""&&a.floor!=null?"<dt>קומה</dt><dd>"+esc(a.floor)+"</dd>":"")+
+    (a.rooms?"<dt>חדרים</dt><dd>"+esc(a.rooms)+"</dd>":"")+
+    (a.owner?"<dt>דייר / רוכש</dt><dd>"+esc(a.owner)+(a.phone?' · <a href="tel:'+esc(a.phone)+'">'+esc(a.phone)+"</a>":"")+"</dd>":"")+
+    "<dt>ליקויים</dt><dd>"+dc.total+" · טרם טופלו "+dc.active+" · טופלו "+dc.done+"</dd>"+
+    (a.notes?"<dt>הערות</dt><dd>"+esc(a.notes)+"</dd>":"")+
+    "</dl>"+
+    '<div class="row wrap2 mt">'+
+    '<button class="btn small-btn" onclick="apartmentForm(\''+a.buildingId+"','"+a.id+'\')">✏️ עריכה</button>'+
+    '<button class="btn small-btn" onclick="openExport(\'apartment\',\''+a.id+'\')">📤 ייצוא דירה</button>'+
+    '<button class="btn small-btn danger" onclick="deleteApartment(\''+a.id+'\')">מחיקה</button>'+
+    "</div></div>";
+  h+='<div class="fab-row">'+
+    '<button class="btn amber" onclick="startReportForm(\''+a.id+'\')">📋 בדיקה חדשה</button>'+
+    '<button class="btn primary" onclick="defectForm(\''+a.id+'\')">＋ ליקוי</button>'+
+    '<button class="btn" onclick="quickPhotoDefect(\''+a.id+'\')">📷 צלם ליקוי</button>'+
+  "</div>";
+  h+='<h2 class="section-title">דוחות בדיקה ('+reports.length+")</h2>";
+  if(!reports.length){
+    h+='<div class="empty"><p>עדיין אין דוח בדיקה לדירה זו.<br>בחר צ׳קליסט מוכן: מסירה, בדק, רטיבות ועוד.</p></div>';
+  }else{
+    h+=reports.map(function(r){
+      var done=r.items.filter(function(i){return i.result}).length;
+      var bad=r.items.filter(function(i){return i.result==="bad"}).length;
+      return '<div class="card tap list-card" onclick="go({name:\'report\',id:\''+r.id+'\'})">'+
+        '<div class="row"><h3 class="grow">'+esc(r.icon||"📋")+" "+esc(r.templateName)+'</h3>'+
+        '<span class="badge '+(r.status==="הושלם"?"b-done":"b-progress")+'">'+esc(r.status||"טיוטה")+"</span></div>"+
+        '<div class="meta"><span class="m">📅 '+fmtDate(r.date)+"</span>"+
+        (r.inspector?'<span class="m">👤 '+esc(r.inspector)+"</span>":"")+
+        '<span class="m">נבדקו '+done+"/"+r.items.length+"</span>"+
+        (bad?'<span class="badge b-open">'+bad+" ליקויים</span>":"")+"</div></div>";
+    }).join("");
+  }
+  h+='<h2 class="section-title">ליקויים ('+defs.length+")</h2>";
+  if(!defs.length) h+='<div class="empty"><p>אין ליקויים בדירה זו. 🎉</p></div>';
+  else h+=defs.map(defectCard).join("");
+  return h;
+}
+function defectSort(x,y){
+  var order={crit:0,high:1,med:2,low:3};
+  var sx=x.status==="done"||x.status==="rejected"?1:0;
+  var sy=y.status==="done"||y.status==="rejected"?1:0;
+  if(sx!==sy) return sx-sy;
+  if(isOverdue(x)!==isOverdue(y)) return isOverdue(x)?-1:1;
+  if(order[x.severity]!==order[y.severity]) return (order[x.severity]||2)-(order[y.severity]||2);
+  return (y.createdAt||0)-(x.createdAt||0);
+}
+function defectCard(d){
+  var a=getApartment(d.apartmentId);
+  var thumb=(d.photoIds&&d.photoIds.length)?
+    '<img data-photo="'+d.photoIds[0]+'" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:11px;border:1px solid var(--line);flex:0 0 64px">':"";
+  return '<div class="card tap list-card" onclick="go({name:\'defect\',id:\''+d.id+'\'})">'+
+    '<div class="row" style="align-items:flex-start">'+thumb+
+    '<div class="grow"><h3>'+esc(d.title||"ליקוי")+"</h3>"+
+    '<div class="muted small">'+esc(a?apartmentPath(a):"")+(d.room?" · "+esc(d.room):"")+"</div>"+
+    '<div class="meta">'+statusBadge(d)+sevBadge(d)+
+    (d.category?'<span class="badge b-grey">'+esc(d.category)+"</span>":"")+
+    (d.assignee?'<span class="m">👤 '+esc(d.assignee)+"</span>":"")+
+    (d.dueDate?'<span class="m">📅 יעד '+fmtDate(d.dueDate)+"</span>":"")+
+    (d.photoIds&&d.photoIds.length?'<span class="m">📷 '+d.photoIds.length+"</span>":"")+
+    "</div></div></div></div>";
+}
+
+/* ---------------- defects list ---------------- */
+function filteredDefects(){
+  var f=defectFilter, q=f.q.trim();
+  return state.defects.filter(function(d){
+    if(f.status && d.status!==f.status) return false;
+    if(f.severity && d.severity!==f.severity) return false;
+    if(f.assignee && d.assignee!==f.assignee) return false;
+    if(f.overdueOnly && !isOverdue(d)) return false;
+    if(f.projectId){
+      var a=getApartment(d.apartmentId), b=a?getBuilding(a.buildingId):null;
+      if(!b||b.projectId!==f.projectId) return false;
+    }
+    if(q){
+      var a2=getApartment(d.apartmentId);
+      var hay=[d.title,d.description,d.category,d.room,d.assignee,(d.tags||[]).join(" "),
+        a2?apartmentPath(a2):""].join(" ");
+      if(hay.indexOf(q)<0) return false;
+    }
+    return true;
+  }).sort(defectSort);
+}
+function viewDefects(){
+  var f=defectFilter, list=filteredDefects();
+  var assignees=[...new Set(state.defects.map(function(d){return d.assignee}).filter(Boolean))];
+  var h='<div class="fab-row"><button class="btn amber" onclick="defectForm()">＋ ליקוי חדש</button>'+
+    '<button class="btn" onclick="openExport(\'filtered\',\'\')">📤 ייצוא הרשימה</button></div>';
+  h+='<div class="searchbar"><span class="ic">🔍</span>'+
+    '<input type="search" placeholder="חיפוש ליקוי, דירה, אחראי…" value="'+esc(f.q)+'" oninput="defectFilter.q=this.value;renderKeepFocus(this)"></div>';
+  h+='<div class="filters">'+
+    '<select onchange="defectFilter.status=this.value;render()"><option value="">כל הסטטוסים</option>'+
+      DEFECT_STATUSES.map(function(s){return '<option value="'+s.id+'"'+(f.status===s.id?" selected":"")+">"+s.icon+" "+s.label+"</option>"}).join("")+"</select>"+
+    '<select onchange="defectFilter.severity=this.value;render()"><option value="">כל החומרות</option>'+
+      SEVERITIES.map(function(s){return '<option value="'+s.id+'"'+(f.severity===s.id?" selected":"")+">חומרה: "+s.label+"</option>"}).join("")+"</select>"+
+    '<select onchange="defectFilter.projectId=this.value;render()"><option value="">כל הפרויקטים</option>'+
+      state.projects.map(function(p){return '<option value="'+p.id+'"'+(f.projectId===p.id?" selected":"")+">"+esc(p.name)+"</option>"}).join("")+"</select>"+
+    (assignees.length?'<select onchange="defectFilter.assignee=this.value;render()"><option value="">כל האחראים</option>'+
+      assignees.map(function(x){return '<option'+(f.assignee===x?" selected":"")+">"+esc(x)+"</option>"}).join("")+"</select>":"")+
+  "</div>";
+  h+='<div class="row wrap2 mb"><button class="chip'+(f.overdueOnly?" on":"")+'" onclick="defectFilter.overdueOnly=!defectFilter.overdueOnly;render()">⏰ רק באיחור</button>'+
+    '<span class="muted small">'+list.length+" ליקויים מוצגים</span></div>";
+  if(!state.defects.length){
+    h+='<div class="empty"><div class="big">🔧</div><h3>אין עדיין ליקויים</h3><p>הוסף ליקוי ידנית, מצ׳קליסט בדיקה, או בצילום מהשטח.</p></div>';
+  }else if(!list.length){
+    h+='<div class="empty"><h3>אין תוצאות</h3><p>נסה לשנות חיפוש או סינון.</p></div>';
+  }else{
+    h+=list.map(defectCard).join("");
+  }
+  return h;
+}
+
+/* ---------------- defect detail ---------------- */
+function viewDefect(did){
+  var d=getDefect(did);
+  if(!d) return '<div class="empty"><h3>הליקוי לא נמצא</h3></div>';
+  var a=getApartment(d.apartmentId);
+  var h='<div class="crumbs"><button onclick="goTab(\'defects\')">ליקויים</button><span class="chev">‹</span>'+
+    (a?'<button onclick="go({name:\'apartment\',id:\''+a.id+'\'})">'+esc(apartmentPath(a))+"</button>":"")+"</div>";
+  h+='<div class="card"><h2 style="font-size:21px;font-weight:900">'+esc(d.title||"ליקוי")+"</h2>"+
+    '<div class="meta">'+statusBadge(d)+sevBadge(d)+
+    (d.category?'<span class="badge b-grey">'+esc(d.category)+"</span>":"")+
+    (d.room?'<span class="badge b-grey">📍 '+esc(d.room)+"</span>":"")+
+    (d.tags||[]).map(function(t){return '<span class="badge b-amber">#'+esc(t)+"</span>"}).join("")+
+    "</div>";
+  if(d.description) h+='<p class="mt" style="white-space:pre-wrap">'+esc(d.description)+"</p>";
+  h+='<dl class="kv mt">'+
+    "<dt>מיקום</dt><dd>"+esc(a?apartmentPath(a):"—")+(d.room?" · "+esc(d.room):"")+"</dd>"+
+    "<dt>אחראי לטיפול</dt><dd>"+esc(d.assignee||"לא שויך")+"</dd>"+
+    "<dt>נפתח</dt><dd>"+fmtDateTime(d.createdAt)+"</dd>"+
+    (d.dueDate?"<dt>תאריך יעד</dt><dd>"+fmtDate(d.dueDate)+(isOverdue(d)?' <span style="color:var(--red);font-weight:800">(באיחור)</span>':"")+"</dd>":"")+
+    (d.approvedAt?"<dt>אושר תיקון</dt><dd>"+fmtDateTime(d.approvedAt)+(d.approvedBy?" · "+esc(d.approvedBy):"")+"</dd>":"")+
+    (d.source?"<dt>מקור</dt><dd>"+esc(d.source)+"</dd>":"")+
+  "</dl>";
+  /* status actions */
+  h+='<div class="row wrap2 mt">';
+  if(d.status==="open") h+='<button class="btn primary" onclick="setDefectStatus(\''+d.id+'\',\'progress\')">▶ התחל טיפול</button>';
+  if(d.status==="open"||d.status==="progress")
+    h+='<button class="btn" onclick="setDefectStatus(\''+d.id+'\',\'waiting\')">✔ סומן תוקן — לאישור</button>';
+  if(d.status==="waiting")
+    h+='<button class="btn green" onclick="approveDefect(\''+d.id+'\')">✅ אשר תיקון</button>'+
+       '<button class="btn" onclick="setDefectStatus(\''+d.id+'\',\'progress\')">↩ לא תוקן — החזר לטיפול</button>';
+  if(d.status==="done"||d.status==="rejected")
+    h+='<button class="btn" onclick="setDefectStatus(\''+d.id+'\',\'open\')">↩ פתח מחדש</button>';
+  if(d.status!=="rejected"&&d.status!=="done")
+    h+='<button class="btn ghost" onclick="setDefectStatus(\''+d.id+'\',\'rejected\')">דחה ליקוי</button>';
+  h+="</div>";
+  h+='<div class="row wrap2 mt">'+
+    '<button class="btn small-btn" onclick="defectForm(\''+d.apartmentId+"','"+d.id+'\')">✏️ עריכה / שיוך</button>'+
+    '<button class="btn small-btn" onclick="aiAnalyzeDefect(\''+d.id+'\')">✨ ניתוח AI / תגיות</button>'+
+    '<button class="btn small-btn" onclick="openExport(\'defect\',\''+d.id+'\')">📤 ייצוא</button>'+
+    '<button class="btn small-btn danger" onclick="deleteDefect(\''+d.id+'\')">מחיקה</button>'+
+  "</div></div>";
+
+  /* photos */
+  h+='<div class="card"><h3 style="font-size:17px;font-weight:900">📷 תמונות ('+(d.photoIds||[]).length+")</h3>"+
+    '<p class="muted small">צלם ״לפני״ ו״אחרי״. התמונות מוקטנות ונשמרות במכשיר.</p>'+
+    '<div class="row wrap2 mt">'+
+    '<button class="btn small-btn amber" onclick="addPhoto(\''+d.id+'\',\'before\',\'camera\')">📷 צלם לפני</button>'+
+    '<button class="btn small-btn" onclick="addPhoto(\''+d.id+'\',\'after\',\'camera\')">📷 צלם אחרי</button>'+
+    '<button class="btn small-btn" onclick="addPhoto(\''+d.id+'\',\'before\',\'gallery\')">🖼 מהגלריה</button>'+
+    "</div>"+photoGrid(d)+"</div>";
+
+  /* follow-up notes */
+  h+='<div class="card"><h3 style="font-size:17px;font-weight:900">מעקב והערות</h3>'+
+    '<form onsubmit="return addDefectNote(event,\''+d.id+'\')">'+
+    '<label class="f" style="margin-top:10px"><textarea name="note" placeholder="למשל: הקבלן עודכן, ביקור חוזר ביום ראשון…" required></textarea></label>'+
+    '<button class="btn primary block">הוסף למעקב</button></form>';
+  if(d.history&&d.history.length){
+    h+='<div class="history mt">'+d.history.slice().reverse().map(function(x){
+      return '<div class="h"><div>'+esc(x.text)+'</div><div class="when">'+fmtDateTime(x.at)+(x.by?" · "+esc(x.by):"")+"</div></div>";
+    }).join("")+"</div>";
+  }
+  h+="</div>";
+  return h;
+}
+function photoGrid(d){
+  if(!d.photoIds||!d.photoIds.length) return '<p class="muted small mt">אין תמונות עדיין.</p>';
+  return '<div class="photos">'+d.photoIds.map(function(pid){
+    var kind=(d.photoKinds&&d.photoKinds[pid])||"before";
+    return '<div class="ph"><img data-photo="'+pid+'" alt="תמונת ליקוי" onclick="openLightbox(\''+pid+'\')">'+
+      '<span class="tag">'+(kind==="after"?"אחרי":"לפני")+"</span>"+
+      '<button class="del" aria-label="מחק תמונה" onclick="deletePhoto(\''+d.id+"','"+pid+'\')">✕</button></div>';
+  }).join("")+"</div>";
+}
+function pushHistory(d,text){
+  d.history=d.history||[];
+  d.history.push({at:Date.now(),text:text,by:settings.inspector||""});
+}
+function setDefectStatus(did,status){
+  var d=getDefect(did); if(!d) return;
+  d.status=status;
+  pushHistory(d,"סטטוס שונה ל: "+statusOf(status).label);
+  save(); render();
+  toast("הסטטוס עודכן: "+statusOf(status).label);
+}
+function approveDefect(did){
+  var d=getDefect(did); if(!d) return;
+  d.status="done"; d.approvedAt=Date.now(); d.approvedBy=settings.inspector||"המפקח";
+  pushHistory(d,"התיקון נבדק ואושר ✅");
+  save(); render(); toast("התיקון אושר ✅");
+}
+function addDefectNote(ev,did){
+  ev.preventDefault();
+  var d=getDefect(did); if(!d) return false;
+  var note=new FormData(ev.target).get("note").trim();
+  if(note){pushHistory(d,note);save();render();toast("ההערה נוספה")}
+  return false;
+}
+
+/* ---------------- report / checklist ---------------- */
+function viewReport(rid){
+  var r=getReport(rid);
+  if(!r) return '<div class="empty"><h3>הדוח לא נמצא</h3></div>';
+  var a=getApartment(r.apartmentId);
+  var done=r.items.filter(function(i){return i.result}).length;
+  var bad=r.items.filter(function(i){return i.result==="bad"}).length;
+  var pct=r.items.length?Math.round(done/r.items.length*100):0;
+  var h='<div class="crumbs">'+(a?'<button onclick="go({name:\'apartment\',id:\''+a.id+'\'})">'+esc(apartmentPath(a))+"</button><span class=\"chev\">‹</span>":"")+
+    "<span>"+esc(r.templateName)+"</span></div>";
+  h+='<div class="card"><div class="row wrap2"><h2 class="grow" style="font-size:20px;font-weight:900">'+esc(r.icon||"📋")+" "+esc(r.templateName)+"</h2>"+
+    '<span class="badge '+(r.status==="הושלם"?"b-done":"b-progress")+'">'+esc(r.status||"טיוטה")+"</span></div>"+
+    '<div class="meta"><span class="m">📅 '+fmtDate(r.date)+"</span>"+
+    (r.inspector?'<span class="m">👤 '+esc(r.inspector)+"</span>":"")+
+    '<span class="m">נבדקו '+done+"/"+r.items.length+"</span>"+
+    (bad?'<span class="badge b-open">'+bad+" ליקויים</span>":"")+"</div>"+
+    '<div class="progress"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="row wrap2 mt">'+
+    '<button class="btn small-btn green" onclick="createDefectsFromReport(\''+r.id+'\')">🔧 צור ליקויים מהמסומנים</button>'+
+    '<button class="btn small-btn" onclick="toggleReportStatus(\''+r.id+'\')">'+(r.status==="הושלם"?"↩ החזר לטיוטה":"✔ סמן כהושלם")+"</button>"+
+    '<button class="btn small-btn" onclick="openExport(\'report\',\''+r.id+'\')">📤 ייצוא דוח</button>'+
+    '<button class="btn small-btn danger" onclick="deleteReport(\''+r.id+'\')">מחיקת דוח</button>'+
+    "</div></div>";
+
+  var lastCat="";
+  h+='<div class="card">';
+  r.items.forEach(function(item){
+    if(item.cat!==lastCat){lastCat=item.cat;h+='<div class="cat-head">'+esc(item.cat)+"</div>"}
+    h+='<div class="check-item"><div class="txt">'+esc(item.text)+
+      (item.defectId?' <span class="badge b-open">נוצר ליקוי</span>':"")+"</div>"+
+      '<div class="seg">'+
+      segBtn(r,item,"ok","✓ תקין","on-ok")+
+      segBtn(r,item,"bad","✕ ליקוי","on-bad")+
+      segBtn(r,item,"na","לא רלוונטי","on-na")+
+      segBtn(r,item,"skip","לא נבדק","on-skip")+
+      "</div>";
+    if(item.result==="bad"){
+      h+='<input class="note-input" type="text" placeholder="פירוט הליקוי (אופציונלי)…" value="'+esc(item.note||"")+
+        '" onchange="setItemNote(\''+r.id+"','"+item.id+'\',this.value)">';
+      if(!item.defectId)
+        h+='<div class="mt"><button class="btn small-btn amber" onclick="createDefectFromItem(\''+r.id+"','"+item.id+'\')">＋ צור ליקוי מהסעיף</button></div>';
+      else
+        h+='<div class="mt"><button class="btn small-btn" onclick="go({name:\'defect\',id:\''+item.defectId+'\'})">פתח את הליקוי ‹</button></div>';
+    }
+    h+="</div>";
+  });
+  h+='<form class="mt" onsubmit="return addReportItem(event,\''+r.id+'\')">'+
+    '<label class="f"><span>סעיף בדיקה נוסף</span><input type="text" name="text" placeholder="למשל: בדיקת מעקה במרפסת שירות" required></label>'+
+    '<button class="btn block">＋ הוסף סעיף</button></form>';
+  h+='<label class="f mt"><span>סיכום הבדיקה</span>'+
+    '<textarea placeholder="סיכום כללי, המלצות, מועד בדיקה חוזרת…" onchange="setReportSummary(\''+r.id+'\',this.value)">'+esc(r.summary||"")+"</textarea></label>";
+  h+="</div>";
+  return h;
+}
+function segBtn(r,item,val,label,cls){
+  return '<button class="'+(item.result===val?cls:"")+'" onclick="setItemResult(\''+r.id+"','"+item.id+"','"+val+'\')">'+label+"</button>";
+}
+function setItemResult(rid,itemId,val){
+  var r=getReport(rid); if(!r) return;
+  var item=r.items.find(function(i){return i.id===itemId}); if(!item) return;
+  item.result=item.result===val?"":val;
+  save(); render();
+}
+function setItemNote(rid,itemId,val){
+  var r=getReport(rid); if(!r) return;
+  var item=r.items.find(function(i){return i.id===itemId}); if(item){item.note=val;save()}
+}
+function setReportSummary(rid,val){
+  var r=getReport(rid); if(r){r.summary=val;save();toast("הסיכום נשמר")}
+}
+function addReportItem(ev,rid){
+  ev.preventDefault();
+  var r=getReport(rid); if(!r) return false;
+  var text=new FormData(ev.target).get("text").trim();
+  if(text){r.items.push({id:uid("item"),cat:"נוסף ידנית",text:text,result:"",note:""});save();render()}
+  return false;
+}
+function toggleReportStatus(rid){
+  var r=getReport(rid); if(!r) return;
+  r.status=r.status==="הושלם"?"טיוטה":"הושלם";
+  save(); render();
+  toast(r.status==="הושלם"?"הדוח סומן כהושלם ✔":"הדוח חזר לטיוטה");
+}
+function makeDefectFromItem(r,item){
+  var d={
+    id:uid("def"),apartmentId:r.apartmentId,
+    title:item.text,description:item.note||"",
+    category:guessCategory(item.text+" "+(item.note||""))||item.cat,
+    room:"",severity:guessSeverity(item.text+" "+(item.note||"")),
+    status:"open",assignee:"",dueDate:"",tags:suggestTags(item.text).tags,
+    photoIds:[],photoKinds:{},source:"צ׳קליסט: "+r.templateName+" ("+fmtDate(r.date)+")",
+    createdAt:Date.now(),history:[]
+  };
+  pushHistory(d,"נוצר מצ׳קליסט בדיקה");
+  state.defects.push(d);
+  item.defectId=d.id;
+  return d;
+}
+function createDefectFromItem(rid,itemId){
+  var r=getReport(rid); if(!r) return;
+  var item=r.items.find(function(i){return i.id===itemId}); if(!item||item.defectId) return;
+  var d=makeDefectFromItem(r,item);
+  save(); go({name:"defect",id:d.id});
+  toast("נוצר ליקוי מהסעיף — שייך אחראי ותאריך יעד");
+}
+function createDefectsFromReport(rid){
+  var r=getReport(rid); if(!r) return;
+  var made=0;
+  r.items.forEach(function(item){
+    if(item.result==="bad"&&!item.defectId){makeDefectFromItem(r,item);made++}
+  });
+  save(); render();
+  toast(made?("נוצרו "+made+" ליקויים מהצ׳קליסט"):"אין סעיפי ליקוי חדשים ליצירה");
+}
+
+/* ---------------- search ---------------- */
+function viewSearch(){
+  var q=searchQ.trim();
+  var h='<div class="searchbar"><span class="ic">🔍</span>'+
+    '<input type="search" placeholder="חיפוש: פרויקט, בניין, דירה, ליקוי, אחראי…" value="'+esc(searchQ)+
+    '" oninput="searchQ=this.value;renderKeepFocus(this)"></div>';
+  if(!q){
+    h+='<div class="empty"><div class="big">🔍</div><h3>מה מחפשים?</h3><p>הקלד שם פרויקט, מספר דירה, תיאור ליקוי או שם אחראי.</p></div>';
+    return h;
+  }
+  var projs=state.projects.filter(function(p){return (p.name+" "+(p.address||"")+" "+(p.client||"")).indexOf(q)>=0});
+  var apts=state.apartments.filter(function(a){
+    return (apartmentPath(a)+" "+(a.owner||"")).indexOf(q)>=0;
+  });
+  var defs=state.defects.filter(function(d){
+    var a=getApartment(d.apartmentId);
+    return [d.title,d.description,d.category,d.room,d.assignee,(d.tags||[]).join(" "),a?apartmentPath(a):""].join(" ").indexOf(q)>=0;
+  }).sort(defectSort);
+  if(!projs.length&&!apts.length&&!defs.length){
+    h+='<div class="empty"><h3>אין תוצאות ל״'+esc(q)+'״</h3></div>';
+    return h;
+  }
+  if(projs.length){
+    h+='<h2 class="section-title">פרויקטים ('+projs.length+")</h2>"+projs.map(function(p){
+      return '<div class="card tap list-card" onclick="go({name:\'project\',id:\''+p.id+'\'})"><h3>🏗 '+esc(p.name)+
+        '</h3><div class="meta">'+countsLine(counts(defectsOfProject(p.id)))+"</div></div>";
+    }).join("");
+  }
+  if(apts.length){
+    h+='<h2 class="section-title">דירות ('+apts.length+")</h2>"+apts.map(function(a){
+      return '<div class="card tap list-card" onclick="go({name:\'apartment\',id:\''+a.id+'\'})"><h3>🚪 דירה '+esc(a.number)+
+        '</h3><div class="muted small">'+esc(apartmentPath(a))+'</div><div class="meta">'+countsLine(counts(defectsOfApartment(a.id)))+"</div></div>";
+    }).join("");
+  }
+  if(defs.length){
+    h+='<h2 class="section-title">ליקויים ('+defs.length+")</h2>"+defs.map(defectCard).join("");
+  }
+  return h;
+}
+
+/* ---------------- settings ---------------- */
+function viewSettings(){
+  var h='<div class="card"><h3 style="font-size:17px;font-weight:900">👤 פרטי המפקח</h3>'+
+    '<p class="muted small mb">יופיעו בדוחות המיוצאים.</p>'+
+    '<form onsubmit="return saveProfile(event)">'+
+    '<label class="f"><span>שם המפקח</span><input type="text" name="inspector" value="'+esc(settings.inspector)+'" placeholder="למשל: ישראל ישראלי"></label>'+
+    '<label class="f"><span>חברה / משרד</span><input type="text" name="company" value="'+esc(settings.company)+'" placeholder="שם החברה"></label>'+
+    '<label class="f"><span>טלפון</span><input type="tel" name="phone" value="'+esc(settings.phone)+'" placeholder="050-0000000"></label>'+
+    '<button class="btn primary block">שמור פרטים</button></form></div>';
+
+  h+='<div class="card"><h3 style="font-size:17px;font-weight:900">👥 אחראים לטיפול</h3>'+
+    '<p class="muted small mb">קבלנים, בעלי מקצוע ואנשי קשר לשיוך ליקויים.</p>'+
+    (state.people.length?'<div class="row wrap2 mb">'+state.people.map(function(pn){
+      return '<span class="chip">'+esc(pn)+' <button style="border:none;background:none;font-weight:900;padding:4px" aria-label="מחק" onclick="removePerson(\''+esc(pn).replace(/'/g,"\\'")+'\')">✕</button></span>';
+    }).join("")+"</div>":'<p class="muted small mb">עדיין אין אחראים. אפשר גם להקליד שם חופשי בליקוי.</p>')+
+    '<form onsubmit="return addPerson(event)"><div class="row">'+
+    '<input type="text" name="person" placeholder="שם אחראי / קבלן" required style="flex:1">'+
+    '<button class="btn amber">＋ הוסף</button></div></form></div>';
+
+  h+='<div class="card"><h3 style="font-size:17px;font-weight:900">✨ AI (אופציונלי)</h3>'+
+    '<p class="muted small mb">בלי מפתח: תגיות והצעות חומרה עובדות מקומית במכשיר. '+
+    'עם מפתח Gemini אישי שלך אפשר לנתח תמונת ליקוי ולשפר ניסוח. המפתח נשמר רק במכשיר זה ולא נכנס לגיבוי.</p>'+
+    '<form onsubmit="return saveAiSettings(event)">'+
+    '<label class="f"><span>מפתח Gemini אישי <span class="hint">(אופציונלי)</span></span>'+
+    '<input type="password" name="geminiKey" value="'+esc(settings.geminiKey)+'" placeholder="הדבק כאן את המפתח שלך" autocomplete="off"></label>'+
+    '<label class="f"><span>מודל</span><input type="text" name="geminiModel" value="'+esc(settings.geminiModel)+'" dir="ltr" style="text-align:left"></label>'+
+    '<button class="btn primary block">שמור הגדרות AI</button></form></div>';
+
+  h+='<div class="card"><h3 style="font-size:17px;font-weight:900">💾 גיבוי ושחזור</h3>'+
+    '<p class="muted small mb">הנתונים והתמונות נשמרים במכשיר זה בלבד. מומלץ לייצא גיבוי מדי פעם.</p>'+
+    '<div class="row wrap2">'+
+    '<button class="btn" onclick="exportBackup()">⬇ ייצא גיבוי</button>'+
+    '<button class="btn" onclick="document.getElementById(\'importInput\').click()">⬆ שחזר מגיבוי</button>'+
+    '<button class="btn" onclick="openExport(\'all\',\'\')">📤 ייצוא כל הנתונים</button>'+
+    "</div>"+
+    '<p class="muted small mt" id="storageInfo">בודק נפח אחסון…</p></div>';
+
+  h+='<div class="card"><h3 style="font-size:17px;font-weight:900;color:var(--red)">מחיקת כל הנתונים</h3>'+
+    '<p class="muted small mb">מוחק את כל הפרויקטים, הדירות, הליקויים והתמונות מהמכשיר. אי אפשר לשחזר בלי גיבוי.</p>'+
+    '<button class="btn danger block" onclick="deleteAllData()">מחק הכול מהמכשיר</button></div>';
+  setTimeout(fillStorageInfo,50);
+  return h;
+}
+function fillStorageInfo(){
+  var el=$("#storageInfo"); if(!el) return;
+  var base=state.projects.length+" פרויקטים · "+state.apartments.length+" דירות · "+state.defects.length+" ליקויים";
+  if(navigator.storage&&navigator.storage.estimate){
+    navigator.storage.estimate().then(function(e){
+      var used=e.usage?Math.round(e.usage/1024/1024*10)/10:0;
+      var el2=$("#storageInfo");
+      if(el2) el2.textContent=base+" · בשימוש במכשיר: כ־"+used+" MB";
+    }).catch(function(){el.textContent=base});
+  }else el.textContent=base;
+}
+function saveProfile(ev){
+  ev.preventDefault();
+  var f=new FormData(ev.target);
+  settings.inspector=f.get("inspector").trim();
+  settings.company=f.get("company").trim();
+  settings.phone=f.get("phone").trim();
+  saveSettings(); toast("הפרטים נשמרו"); return false;
+}
+function saveAiSettings(ev){
+  ev.preventDefault();
+  var f=new FormData(ev.target);
+  settings.geminiKey=f.get("geminiKey").trim();
+  settings.geminiModel=f.get("geminiModel").trim()||"gemini-2.0-flash";
+  saveSettings();
+  toast(settings.geminiKey?"מפתח ה־AI נשמר במכשיר זה":"הגדרות ה־AI נשמרו (ללא מפתח)");
+  return false;
+}
+function addPerson(ev){
+  ev.preventDefault();
+  var name=new FormData(ev.target).get("person").trim();
+  if(name&&state.people.indexOf(name)<0){state.people.push(name);save()}
+  render(); return false;
+}
+function removePerson(name){
+  state.people=state.people.filter(function(p){return p!==name});
+  save(); render();
+}
+function rememberPerson(name){
+  if(name&&state.people.indexOf(name)<0) state.people.push(name);
+}
+
+/* ---------------- modal ---------------- */
+function openModal(html){
+  $("#modalRoot").innerHTML='<div class="overlay" onclick="if(event.target===this)closeModal()">'+
+    '<div class="sheet" role="dialog" aria-modal="true">'+
+    '<button class="close-x" onclick="closeModal()" aria-label="סגור">✕</button>'+html+"</div></div>";
+  var first=$("#modalRoot input,#modalRoot select,#modalRoot textarea");
+  if(first&&window.innerWidth>700) first.focus();
+}
+function closeModal(){$("#modalRoot").innerHTML=""}
+function confirmModal(msg,btnLabel,fn){
+  pendingConfirm=fn;
+  openModal("<h2>אישור</h2><p class=\"mb\">"+esc(msg)+"</p>"+
+    '<div class="row"><button class="btn danger grow" onclick="runConfirm()">'+esc(btnLabel)+"</button>"+
+    '<button class="btn grow" onclick="closeModal()">ביטול</button></div>');
+}
+function runConfirm(){
+  var fn=pendingConfirm; pendingConfirm=null; closeModal();
+  if(fn) fn();
+}
+function options(list,current){
+  return list.map(function(x){
+    var v=typeof x==="string"?x:x.id, l=typeof x==="string"?x:x.label;
+    return '<option value="'+esc(v)+'"'+(v===current?" selected":"")+">"+esc(l)+"</option>";
+  }).join("");
+}
+
+/* ---------------- CRUD forms ---------------- */
+function projectForm(pid){
+  var p=pid?getProject(pid):null;
+  openModal("<h2>"+(p?"עריכת פרויקט":"פרויקט חדש")+"</h2>"+
+    '<form onsubmit="return saveProject(event,\''+(pid||"")+'\')">'+
+    '<label class="f"><span>שם הפרויקט *</span><input type="text" name="name" required value="'+esc(p?p.name:"")+'" placeholder="למשל: מגדלי הים התיכון"></label>'+
+    '<label class="f"><span>כתובת / עיר</span><input type="text" name="address" value="'+esc(p?p.address:"")+'"></label>'+
+    '<label class="f"><span>יזם / לקוח</span><input type="text" name="client" value="'+esc(p?p.client:"")+'"></label>'+
+    '<label class="f"><span>סטטוס פרויקט</span><select name="status">'+options(PROJECT_STATUSES,p?p.status:"פעיל")+"</select></label>"+
+    '<label class="f"><span>הערות</span><textarea name="notes">'+esc(p?p.notes:"")+"</textarea></label>"+
+    '<button class="btn amber block">'+(p?"שמור שינויים":"צור פרויקט")+"</button></form>");
+}
+function saveProject(ev,pid){
+  ev.preventDefault();
+  var f=new FormData(ev.target);
+  var data={name:f.get("name").trim(),address:f.get("address").trim(),
+    client:f.get("client").trim(),status:f.get("status"),notes:f.get("notes").trim()};
+  if(!data.name) return false;
+  if(pid){Object.assign(getProject(pid),data)}
+  else{
+    var p=Object.assign({id:uid("proj"),createdAt:Date.now()},data);
+    state.projects.push(p);
+    closeModal(); save(); go({name:"project",id:p.id});
+    toast("הפרויקט נוצר — הוסף בניין");
+    return false;
+  }
+  closeModal(); save(); render(); toast("הפרויקט נשמר");
+  return false;
+}
+function buildingForm(pid,bid){
+  var b=bid?getBuilding(bid):null;
+  openModal("<h2>"+(b?"עריכת בניין":"בניין חדש")+"</h2>"+
+    '<form onsubmit="return saveBuilding(event,\''+pid+"','"+(bid||"")+'\')">'+
+    '<label class="f"><span>שם / מספר בניין *</span><input type="text" name="name" required value="'+esc(b?b.name:"")+'" placeholder="למשל: בניין A / מגדל 3"></label>'+
+    '<label class="f"><span>כתובת</span><input type="text" name="address" value="'+esc(b?b.address:"")+'"></label>'+
+    '<button class="btn amber block">'+(b?"שמור שינויים":"צור בניין")+"</button></form>");
+}
+function saveBuilding(ev,pid,bid){
+  ev.preventDefault();
+  var f=new FormData(ev.target);
+  var data={name:f.get("name").trim(),address:f.get("address").trim()};
+  if(!data.name) return false;
+  if(bid){Object.assign(getBuilding(bid),data);closeModal();save();render()}
+  else{
+    var b=Object.assign({id:uid("bld"),projectId:pid},data);
+    state.buildings.push(b);
+    closeModal(); save(); go({name:"building",id:b.id});
+    toast("הבניין נוצר — הוסף דירות");
+  }
+  return false;
+}
+function apartmentForm(bid,aid){
+  var a=aid?getApartment(aid):null;
+  openModal("<h2>"+(a?"עריכת דירה":"דירה חדשה")+"</h2>"+
+    '<form onsubmit="return saveApartment(event,\''+bid+"','"+(aid||"")+'\')">'+
+    '<div class="grid2">'+
+    '<label class="f"><span>מספר דירה *</span><input type="text" name="number" required value="'+esc(a?a.number:"")+'" placeholder="12"></label>'+
+    '<label class="f"><span>קומה</span><input type="text" name="floor" value="'+esc(a?a.floor:"")+'" placeholder="3"></label>'+
+    '<label class="f"><span>חדרים</span><input type="text" name="rooms" value="'+esc(a?a.rooms:"")+'" placeholder="4"></label>'+
+    '<label class="f"><span>סטטוס דירה</span><select name="status">'+options(APT_STATUSES,a?a.status:"טרם נבדקה")+"</select></label>"+
+    "</div>"+
+    '<label class="f"><span>דייר / רוכש</span><input type="text" name="owner" value="'+esc(a?a.owner:"")+'"></label>'+
+    '<label class="f"><span>טלפון דייר</span><input type="tel" name="phone" value="'+esc(a?a.phone:"")+'"></label>'+
+    '<label class="f"><span>הערות</span><textarea name="notes">'+esc(a?a.notes:"")+"</textarea></label>"+
+    '<button class="btn amber block">'+(a?"שמור שינויים":"צור דירה")+"</button></form>");
+}
+function saveApartment(ev,bid,aid){
+  ev.preventDefault();
+  var f=new FormData(ev.target);
+  var data={number:f.get("number").trim(),floor:f.get("floor").trim(),rooms:f.get("rooms").trim(),
+    status:f.get("status"),owner:f.get("owner").trim(),phone:f.get("phone").trim(),notes:f.get("notes").trim()};
+  if(!data.number) return false;
+  if(aid){Object.assign(getApartment(aid),data);closeModal();save();render()}
+  else{
+    var a=Object.assign({id:uid("apt"),buildingId:bid},data);
+    state.apartments.push(a);
+    closeModal(); save(); go({name:"apartment",id:a.id});
+    toast("הדירה נוצרה");
+  }
+  return false;
+}
+function bulkApartmentsForm(bid){
+  openModal("<h2>הוספת דירות בטווח</h2>"+
+    '<p class="muted small mb">למשל: מדירה 1 עד 24, עם מספר דירות בקומה — הקומה תחושב אוטומטית.</p>'+
+    '<form onsubmit="return saveBulkApartments(event,\''+bid+'\')">'+
+    '<div class="grid2">'+
+    '<label class="f"><span>מדירה מספר</span><input type="number" name="from" required min="1" value="1"></label>'+
+    '<label class="f"><span>עד דירה מספר</span><input type="number" name="to" required min="1" value="12"></label>'+
+    '<label class="f"><span>דירות בקומה <span class="hint">(0 = בלי קומה)</span></span><input type="number" name="perFloor" min="0" value="4"></label>'+
+    '<label class="f"><span>קומת התחלה</span><input type="number" name="startFloor" value="1"></label>'+
+    "</div>"+
+    '<button class="btn amber block">צור דירות</button></form>');
+}
+function saveBulkApartments(ev,bid){
+  ev.preventDefault();
+  var f=new FormData(ev.target);
+  var from=parseInt(f.get("from"),10), to=parseInt(f.get("to"),10);
+  var per=parseInt(f.get("perFloor"),10)||0, start=parseInt(f.get("startFloor"),10)||1;
+  if(isNaN(from)||isNaN(to)||to<from||to-from>499){toast("טווח לא תקין (עד 500 דירות)",true);return false}
+  var existing={};
+  apartmentsOf(bid).forEach(function(a){existing[String(a.number)]=1});
+  var made=0;
+  for(var n=from;n<=to;n++){
+    if(existing[String(n)]) continue;
+    state.apartments.push({id:uid("apt"),buildingId:bid,number:String(n),
+      floor:per?String(start+Math.floor((n-from)/per)):"",rooms:"",status:"טרם נבדקה",
+      owner:"",phone:"",notes:""});
+    made++;
+  }
+  closeModal(); save(); render();
+  toast(made?("נוצרו "+made+" דירות"):"כל הדירות בטווח כבר קיימות");
+  return false;
+}
+function startReportForm(aid){
+  openModal("<h2>בדיקה חדשה</h2><p class=\"muted small mb\">בחר צ׳קליסט. אפשר לסמן תקין/ליקוי, ולהפוך סעיפים לליקויים במעקב.</p>"+
+    TEMPLATES.map(function(t){
+      return '<button class="btn block" style="margin-bottom:10px;justify-content:flex-start" onclick="startReport(\''+aid+"','"+t.id+'\')">'+
+        t.icon+" "+esc(t.name)+' <span class="muted small">('+t.items.length+" סעיפים)</span></button>";
+    }).join(""));
+}
+function startReport(aid,templateId){
+  var t=TEMPLATES.find(function(x){return x.id===templateId});
+  if(!t) return;
+  var r={id:uid("rep"),apartmentId:aid,templateId:t.id,templateName:t.name,icon:t.icon,
+    date:todayISO(),inspector:settings.inspector||"",status:"טיוטה",summary:"",
+    createdAt:Date.now(),
+    items:t.items.map(function(it){return{id:uid("item"),cat:it[0],text:it[1],result:"",note:""}})};
+  state.reports.push(r);
+  var a=getApartment(aid);
+  if(a&&a.status==="טרם נבדקה") a.status="בבדיקה";
+  closeModal(); save(); go({name:"report",id:r.id});
+}
+function defectForm(aid,did){
+  var d=did?getDefect(did):null;
+  var apts=state.apartments.slice().sort(function(x,y){
+    return apartmentPath(x).localeCompare(apartmentPath(y),"he",{numeric:true})});
+  if(!apts.length){
+    openModal("<h2>ליקוי חדש</h2><p class=\"mb\">קודם צריך פרויקט, בניין ודירה.</p>"+
+      '<button class="btn amber block" onclick="closeModal();projectForm()">＋ צור פרויקט</button>');
+    return;
+  }
+  var curApt=aid||(d?d.apartmentId:apts[0].id);
+  openModal("<h2>"+(d?"עריכת ליקוי":"ליקוי חדש")+"</h2>"+
+    '<form onsubmit="return saveDefect(event,\''+(did||"")+'\')" id="defectFormEl">'+
+    '<label class="f"><span>דירה *</span><select name="apartmentId">'+
+      apts.map(function(a){return '<option value="'+a.id+'"'+(a.id===curApt?" selected":"")+">"+esc(apartmentPath(a))+"</option>"}).join("")+
+    "</select></label>"+
+    '<label class="f"><span>כותרת הליקוי *</span><input type="text" name="title" required value="'+esc(d?d.title:"")+
+      '" placeholder="למשל: רטיבות בתקרת חדר רחצה" oninput="liveTagHint(this.value)"></label>'+
+    '<div id="tagHint" class="mb"></div>'+
+    '<label class="f"><span>תיאור</span><textarea name="description" placeholder="מה נמצא, היכן בדיוק, מה נדרש לתקן…">'+esc(d?d.description:"")+"</textarea></label>"+
+    '<div class="grid2">'+
+    '<label class="f"><span>קטגוריה</span><select name="category" id="defCategory">'+options(CATEGORIES,d?d.category:"אחר")+"</select></label>"+
+    '<label class="f"><span>חדר / מיקום</span><select name="room"><option value="">—</option>'+options(ROOMS,d?d.room:"")+"</select></label>"+
+    '<label class="f"><span>חומרה</span><select name="severity" id="defSeverity">'+options(SEVERITIES,d?d.severity:"med")+"</select></label>"+
+    '<label class="f"><span>סטטוס</span><select name="status">'+options(DEFECT_STATUSES,d?d.status:"open")+"</select></label>"+
+    '<label class="f"><span>אחראי לטיפול</span><input type="text" name="assignee" list="peopleList" value="'+esc(d?d.assignee:"")+'" placeholder="קבלן / בעל מקצוע">'+
+      '<datalist id="peopleList">'+state.people.map(function(pn){return '<option value="'+esc(pn)+'">'}).join("")+"</datalist></label>"+
+    '<label class="f"><span>תאריך יעד</span><input type="date" name="dueDate" value="'+esc(d?d.dueDate:"")+'"></label>'+
+    "</div>"+
+    '<label class="f"><span>תגיות <span class="hint">(מופרדות בפסיק)</span></span><input type="text" name="tags" id="defTags" value="'+esc(d?(d.tags||[]).join(", "):"")+'" placeholder="רטיבות, דחוף"></label>'+
+    '<button class="btn amber block">'+(d?"שמור שינויים":"צור ליקוי")+"</button>"+
+    (d?"":'<p class="muted small mt" style="text-align:center">אחרי היצירה אפשר לצרף תמונות מהמצלמה או מהגלריה.</p>')+
+    "</form>");
+  if(d) liveTagHint(d.title);
+}
+function liveTagHint(text){
+  var el=$("#tagHint"); if(!el) return;
+  var s=suggestTags(text);
+  if(!s.tags.length){el.innerHTML="";return}
+  el.innerHTML='<span class="muted small">הצעה מקומית: </span>'+
+    s.tags.map(function(t){return '<span class="badge b-amber">#'+esc(t)+"</span>"}).join(" ")+
+    (s.category?' <span class="badge b-grey">'+esc(s.category)+"</span>":"")+
+    ' <button type="button" class="btn small-btn ghost" onclick="applyTagHint()">החל</button>';
+  liveTagHint._s=s;
+}
+function applyTagHint(){
+  var s=liveTagHint._s; if(!s) return;
+  var cat=$("#defCategory"), sev=$("#defSeverity"), tags=$("#defTags");
+  if(cat&&s.category) cat.value=s.category;
+  if(sev&&s.severity) sev.value=s.severity;
+  if(tags&&s.tags.length){
+    var cur=tags.value.split(",").map(function(x){return x.trim()}).filter(Boolean);
+    s.tags.forEach(function(t){if(cur.indexOf(t)<0)cur.push(t)});
+    tags.value=cur.join(", ");
+  }
+  toast("ההצעה הוחלה");
+}
+function saveDefect(ev,did){
+  ev.preventDefault();
+  var f=new FormData(ev.target);
+  var data={
+    apartmentId:f.get("apartmentId"),title:f.get("title").trim(),
+    description:f.get("description").trim(),category:f.get("category"),
+    room:f.get("room"),severity:f.get("severity"),status:f.get("status"),
+    assignee:f.get("assignee").trim(),dueDate:f.get("dueDate")||"",
+    tags:f.get("tags").split(",").map(function(x){return x.trim().replace(/^#/,"")}).filter(Boolean)
+  };
+  if(!data.title) return false;
+  rememberPerson(data.assignee);
+  if(did){
+    var d=getDefect(did);
+    var oldStatus=d.status;
+    Object.assign(d,data);
+    if(oldStatus!==data.status) pushHistory(d,"סטטוס שונה ל: "+statusOf(data.status).label);
+    closeModal(); save(); render(); toast("הליקוי נשמר");
+  }else{
+    var nd=Object.assign({id:uid("def"),photoIds:[],photoKinds:{},source:"ידני",
+      createdAt:Date.now(),history:[]},data);
+    pushHistory(nd,"הליקוי נפתח"+(nd.assignee?" · שויך ל"+nd.assignee:""));
+    state.defects.push(nd);
+    closeModal(); save(); go({name:"defect",id:nd.id});
+    toast("הליקוי נוצר — אפשר לצרף תמונות");
+  }
+  return false;
+}
+
+/* ---------------- deletes ---------------- */
+function deleteProject(pid){
+  var p=getProject(pid); if(!p) return;
+  confirmModal('למחוק את הפרויקט "'+p.name+'" עם כל הבניינים, הדירות, הדוחות והליקויים שבו?',"מחק פרויקט",function(){
+    var bids=buildingsOf(pid).map(function(b){return b.id});
+    var aids=state.apartments.filter(function(a){return bids.indexOf(a.buildingId)>=0}).map(function(a){return a.id});
+    deleteDefectsWhere(function(d){return aids.indexOf(d.apartmentId)>=0});
+    state.reports=state.reports.filter(function(r){return aids.indexOf(r.apartmentId)<0});
+    state.apartments=state.apartments.filter(function(a){return bids.indexOf(a.buildingId)<0});
+    state.buildings=state.buildings.filter(function(b){return b.projectId!==pid});
+    state.projects=state.projects.filter(function(x){return x.id!==pid});
+    save(); goTab("home"); toast("הפרויקט נמחק");
+  });
+}
+function deleteBuilding(bid){
+  var b=getBuilding(bid); if(!b) return;
+  confirmModal('למחוק את "'+b.name+'" עם כל הדירות והליקויים שבו?',"מחק בניין",function(){
+    var aids=apartmentsOf(bid).map(function(a){return a.id});
+    deleteDefectsWhere(function(d){return aids.indexOf(d.apartmentId)>=0});
+    state.reports=state.reports.filter(function(r){return aids.indexOf(r.apartmentId)<0});
+    state.apartments=state.apartments.filter(function(a){return a.buildingId!==bid});
+    state.buildings=state.buildings.filter(function(x){return x.id!==bid});
+    save(); goBack(); toast("הבניין נמחק");
+  });
+}
+function deleteApartment(aid){
+  var a=getApartment(aid); if(!a) return;
+  confirmModal("למחוק את דירה "+a.number+" עם הדוחות והליקויים שלה?","מחק דירה",function(){
+    deleteDefectsWhere(function(d){return d.apartmentId===aid});
+    state.reports=state.reports.filter(function(r){return r.apartmentId!==aid});
+    state.apartments=state.apartments.filter(function(x){return x.id!==aid});
+    save(); goBack(); toast("הדירה נמחקה");
+  });
+}
+function deleteReport(rid){
+  confirmModal("למחוק את דוח הבדיקה? ליקויים שנוצרו ממנו יישארו.","מחק דוח",function(){
+    state.reports=state.reports.filter(function(r){return r.id!==rid});
+    save(); goBack(); toast("הדוח נמחק");
+  });
+}
+function deleteDefect(did){
+  var d=getDefect(did); if(!d) return;
+  confirmModal('למחוק את הליקוי "'+d.title+'" והתמונות שלו?',"מחק ליקוי",function(){
+    deleteDefectsWhere(function(x){return x.id===did});
+    save(); goBack(); toast("הליקוי נמחק");
+  });
+}
+function deleteDefectsWhere(pred){
+  state.defects.filter(pred).forEach(function(d){
+    (d.photoIds||[]).forEach(function(pid){
+      photoDel(pid).catch(function(){});
+      if(photoURLCache[pid]){URL.revokeObjectURL(photoURLCache[pid]);delete photoURLCache[pid]}
+    });
+  });
+  state.defects=state.defects.filter(function(d){return !pred(d)});
+}
+function deleteAllData(){
+  confirmModal("למחוק את כל הנתונים והתמונות מהמכשיר? פעולה זו לא ניתנת לביטול.","מחק הכול",function(){
+    photosAll().then(function(all){
+      return Promise.all(all.map(function(p){return photoDel(p.id).catch(function(){})}));
+    }).catch(function(){}).then(function(){
+      state={projects:[],buildings:[],apartments:[],reports:[],defects:[],people:[]};
+      photoURLCache={};
+      save(); goTab("home"); toast("כל הנתונים נמחקו מהמכשיר");
+    });
+  });
+}
+
+/* ---------------- photos ---------------- */
+function addPhoto(defectId,kind,source){
+  pendingPhoto={defectId:defectId,kind:kind};
+  document.getElementById(source==="camera"?"cameraInput":"galleryInput").click();
+}
+function quickPhotoDefect(aid){
+  pendingPhoto={createForApartment:aid,kind:"before"};
+  document.getElementById("cameraInput").click();
+}
+function compressImage(file){
+  return new Promise(function(resolve,reject){
+    function draw(source,w,h){
+      var max=1600, scale=Math.min(1,max/Math.max(w,h));
+      var cw=Math.max(1,Math.round(w*scale)), ch=Math.max(1,Math.round(h*scale));
+      var canvas=document.createElement("canvas");
+      canvas.width=cw; canvas.height=ch;
+      var ctx=canvas.getContext("2d");
+      ctx.fillStyle="#fff"; ctx.fillRect(0,0,cw,ch);
+      ctx.drawImage(source,0,0,cw,ch);
+      /* date stamp */
+      var label=new Date().toLocaleDateString("he-IL")+" "+new Date().toLocaleTimeString("he-IL",{hour:"2-digit",minute:"2-digit"});
+      ctx.font="bold "+Math.max(20,Math.round(cw*0.028))+"px Arial";
+      var tw=ctx.measureText(label).width;
+      ctx.fillStyle="rgba(10,20,32,.72)";
+      ctx.fillRect(cw-tw-28,ch-Math.max(38,cw*0.05)-12,tw+18,Math.max(38,cw*0.05));
+      ctx.fillStyle="#fff"; ctx.textAlign="right"; ctx.textBaseline="middle";
+      ctx.fillText(label,cw-19,ch-Math.max(38,cw*0.05)/2-12);
+      canvas.toBlob(function(blob){
+        if(blob) resolve({blob:blob,w:cw,h:ch});
+        else reject(new Error("compress-failed"));
+      },"image/jpeg",0.78);
+    }
+    if(window.createImageBitmap){
+      createImageBitmap(file,{imageOrientation:"from-image"}).then(function(bmp){
+        draw(bmp,bmp.width,bmp.height);
+      }).catch(function(){viaImg()});
+    }else viaImg();
+    function viaImg(){
+      var url=URL.createObjectURL(file);
+      var img=new Image();
+      img.onload=function(){draw(img,img.naturalWidth,img.naturalHeight);URL.revokeObjectURL(url)};
+      img.onerror=function(){URL.revokeObjectURL(url);reject(new Error("decode-failed"))};
+      img.src=url;
+    }
+  });
+}
+function handlePhotoFiles(files){
+  if(!files||!files.length||!pendingPhoto) return;
+  var pending=pendingPhoto; pendingPhoto=null;
+  toast("מעבד תמונה…");
+  var chain=Promise.resolve(), added=0, failed=0, firstDefectId=pending.defectId||null;
+  Array.prototype.forEach.call(files,function(file){
+    chain=chain.then(function(){
+      return compressImage(file).then(function(res){
+        var pid=uid("ph");
+        return photoPut({id:pid,blob:res.blob,w:res.w,h:res.h,createdAt:Date.now()}).then(function(){
+          var d=null;
+          if(pending.createForApartment&&!firstDefectId){
+            d={id:uid("def"),apartmentId:pending.createForApartment,title:"ליקוי חדש (מהשטח)",
+              description:"",category:"אחר",room:"",severity:"med",status:"open",assignee:"",
+              dueDate:"",tags:[],photoIds:[],photoKinds:{},source:"צילום מהשטח",
+              createdAt:Date.now(),history:[]};
+            pushHistory(d,"נוצר בצילום מהשטח");
+            state.defects.push(d);
+            firstDefectId=d.id;
+          }else{
+            d=getDefect(firstDefectId);
+          }
+          if(d){
+            d.photoIds=d.photoIds||[]; d.photoKinds=d.photoKinds||{};
+            d.photoIds.push(pid); d.photoKinds[pid]=pending.kind||"before";
+            added++;
+          }
+        });
+      }).catch(function(){failed++});
+    });
+  });
+  chain.then(function(){
+    save();
+    if(pending.createForApartment&&firstDefectId){
+      go({name:"defect",id:firstDefectId});
+      toast("נוצר ליקוי עם תמונה — השלם כותרת ופרטים");
+    }else{
+      render();
+      if(added) toast(added===1?"התמונה נשמרה במכשיר":added+" תמונות נשמרו במכשיר");
+    }
+    if(failed) toast("תמונה אחת לא נקראה (אולי פורמט HEIC). נסה מהגלריה או צלם שוב.",true);
+  });
+}
+function hydratePhotos(root){
+  if(!root) return;
+  root.querySelectorAll("img[data-photo]").forEach(function(img){
+    var pid=img.getAttribute("data-photo");
+    if(photoURLCache[pid]){img.src=photoURLCache[pid];return}
+    photoGet(pid).then(function(rec){
+      if(rec&&rec.blob){
+        var url=URL.createObjectURL(rec.blob);
+        photoURLCache[pid]=url;
+        document.querySelectorAll('img[data-photo="'+pid+'"]').forEach(function(i){i.src=url});
+      }
+    }).catch(function(){});
+  });
+}
+function deletePhoto(defectId,pid){
+  confirmModal("למחוק את התמונה?","מחק תמונה",function(){
+    var d=getDefect(defectId);
+    if(d){
+      d.photoIds=(d.photoIds||[]).filter(function(x){return x!==pid});
+      if(d.photoKinds) delete d.photoKinds[pid];
+    }
+    photoDel(pid).catch(function(){});
+    if(photoURLCache[pid]){URL.revokeObjectURL(photoURLCache[pid]);delete photoURLCache[pid]}
+    save(); render(); toast("התמונה נמחקה");
+  });
+}
+function openLightbox(pid){
+  photoGet(pid).then(function(rec){
+    if(!rec||!rec.blob){toast("התמונה לא נמצאה במכשיר",true);return}
+    var url=photoURLCache[pid]||URL.createObjectURL(rec.blob);
+    photoURLCache[pid]=url;
+    var div=document.createElement("div");
+    div.className="lightbox";
+    div.innerHTML='<img src="'+url+'" alt="תמונת ליקוי מוגדלת">'+
+      '<div class="cap">'+fmtDateTime(rec.createdAt)+'</div>'+
+      '<button class="btn" style="margin-top:14px" onclick="this.parentNode.remove()">סגור ✕</button>';
+    div.onclick=function(e){if(e.target===div)div.remove()};
+    document.body.appendChild(div);
+  }).catch(function(){toast("לא ניתן לפתוח את התמונה",true)});
+}
+
+/* ---------------- local tags + AI ---------------- */
+function suggestTags(text){
+  var t=String(text||""), tags=[], category="", severity="";
+  TAG_RULES.forEach(function(r){
+    if(r.k.some(function(k){return t.indexOf(k)>=0})){
+      r.tags.forEach(function(tag){if(tags.indexOf(tag)<0)tags.push(tag)});
+      if(!category){category=r.cat;severity=r.sev}
+      else if(r.sev==="crit") severity="crit";
+    }
+  });
+  return {tags:tags,category:category,severity:severity};
+}
+function guessCategory(text){return suggestTags(text).category||"אחר"}
+function guessSeverity(text){return suggestTags(text).severity||"med"}
+function blobToBase64(blob){
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=function(){resolve(String(r.result).split(",")[1])};
+    r.onerror=reject;
+    r.readAsDataURL(blob);
+  });
+}
+function aiAnalyzeDefect(did){
+  var d=getDefect(did); if(!d) return;
+  if(!settings.geminiKey){
+    var s=suggestTags(d.title+" "+(d.description||""));
+    var applied=false;
+    if(s.tags.length){
+      d.tags=d.tags||[];
+      s.tags.forEach(function(t){if(d.tags.indexOf(t)<0){d.tags.push(t);applied=true}});
+    }
+    if(s.category&&(!d.category||d.category==="אחר")){d.category=s.category;applied=true}
+    save(); render();
+    openModal("<h2>✨ תגיות מקומיות</h2>"+
+      "<p class=\"mb\">"+(applied?"הוספו תגיות/קטגוריה לפי מילות מפתח, בלי אינטרנט ובלי מפתח.":
+        "לא נמצאו מילות מפתח מוכרות בכותרת או בתיאור.")+"</p>"+
+      "<p class=\"muted small mb\">לניתוח תמונה מלא עם AI אפשר להוסיף מפתח Gemini אישי בהגדרות. המפתח נשמר רק במכשיר שלך.</p>"+
+      '<button class="btn amber block" onclick="closeModal();goTab(\'settings\')">להגדרות AI</button>'+
+      '<button class="btn block mt" onclick="closeModal()">סגור</button>');
+    return;
+  }
+  openModal('<h2>✨ מנתח עם AI…</h2><p class="mb"><span class="spinner"></span> שולח '+
+    ((d.photoIds&&d.photoIds.length)?"את התמונה והטקסט":"את הטקסט")+" ל־Gemini עם המפתח שלך.</p>");
+  var photoPromise=(d.photoIds&&d.photoIds.length)?photoGet(d.photoIds[0]):Promise.resolve(null);
+  photoPromise.then(function(rec){
+    var parts=[{text:
+      "אתה מפקח בנייה בישראל. נתח את הליקוי הבא"+(rec?" ואת התמונה המצורפת":"")+
+      " והחזר JSON בלבד, בלי הסברים, במבנה: "+
+      '{"title":"כותרת קצרה וברורה","description":"תיאור מקצועי של הליקוי והתיקון הנדרש","category":"אחת מהקטגוריות: '+
+      CATEGORIES.join(", ")+'","severity":"low/med/high/crit","tags":["תגית1","תגית2"]}\n'+
+      "כותרת נוכחית: "+(d.title||"")+"\nתיאור נוכחי: "+(d.description||"")+
+      "\nמיקום: "+apartmentPath(getApartment(d.apartmentId))+(d.room?" · "+d.room:"")}];
+    var send=function(){
+      var model=encodeURIComponent(settings.geminiModel||"gemini-2.0-flash");
+      return fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+
+        ":generateContent",{
+        method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":settings.geminiKey},
+        body:JSON.stringify({contents:[{parts:parts}],
+          generationConfig:{temperature:0.2,responseMimeType:"application/json"}})
+      });
+    };
+    if(rec&&rec.blob){
+      return blobToBase64(rec.blob).then(function(b64){
+        parts.push({inlineData:{mimeType:rec.blob.type||"image/jpeg",data:b64}});
+        return send();
+      });
+    }
+    return send();
+  }).then(function(res){
+    if(!res.ok) throw new Error("http-"+res.status);
+    return res.json();
+  }).then(function(json){
+    var text="";
+    try{text=json.candidates[0].content.parts.map(function(p){return p.text||""}).join("")}catch(e){}
+    var parsed=JSON.parse(text.replace(/```json|```/g,"").trim());
+    window._aiResult=parsed;
+    openModal("<h2>✨ הצעת AI</h2>"+
+      '<dl class="kv mb">'+
+      "<dt>כותרת</dt><dd>"+esc(parsed.title||"")+"</dd>"+
+      "<dt>תיאור</dt><dd>"+esc(parsed.description||"")+"</dd>"+
+      "<dt>קטגוריה</dt><dd>"+esc(parsed.category||"")+"</dd>"+
+      "<dt>חומרה</dt><dd>"+esc(sevOf(parsed.severity).label)+"</dd>"+
+      "<dt>תגיות</dt><dd>"+esc((parsed.tags||[]).join(", "))+"</dd></dl>"+
+      '<div class="row"><button class="btn green grow" onclick="applyAiResult(\''+did+'\')">החל על הליקוי</button>'+
+      '<button class="btn grow" onclick="closeModal()">בטל</button></div>');
+  }).catch(function(err){
+    openModal("<h2>הניתוח נכשל</h2><p class=\"mb\">בדוק חיבור לאינטרנט, שהמפתח תקין ושהמודל קיים. ("+esc(err.message)+")</p>"+
+      '<button class="btn block" onclick="closeModal()">סגור</button>');
+  });
+}
+function applyAiResult(did){
+  var d=getDefect(did), p=window._aiResult;
+  if(!d||!p) return;
+  if(p.title) d.title=p.title;
+  if(p.description) d.description=p.description;
+  if(p.category&&CATEGORIES.indexOf(p.category)>=0) d.category=p.category;
+  if(p.severity&&SEVERITIES.some(function(s){return s.id===p.severity})) d.severity=p.severity;
+  if(Array.isArray(p.tags)){
+    d.tags=d.tags||[];
+    p.tags.forEach(function(t){if(d.tags.indexOf(t)<0)d.tags.push(t)});
+  }
+  pushHistory(d,"עודכן בניתוח AI");
+  closeModal(); save(); render(); toast("הצעת ה־AI הוחלה");
+}
+
+/* ============================================================
+   EXPORT — Word (.docx) and Excel (.xlsx) are real OOXML files,
+   built here in the browser with a tiny ZIP writer (stored, no
+   compression). No internet, no external libraries.
+   ============================================================ */
+function collectScope(scope){
+  var defects=[], reports=[], title="דוח ליקויים", subtitle="";
+  if(scope.type==="all"){
+    defects=state.defects.slice();
+    reports=state.reports.slice();
+    title="דוח ליקויים — כל הפרויקטים";
+  }else if(scope.type==="filtered"){
+    defects=filteredDefects();
+    title="דוח ליקויים — רשימה מסוננת";
+  }else if(scope.type==="project"){
+    var p=getProject(scope.id);
+    defects=defectsOfProject(scope.id);
+    var aids=state.apartments.filter(function(a){
+      var b=getBuilding(a.buildingId);return b&&b.projectId===scope.id;
+    }).map(function(a){return a.id});
+    reports=state.reports.filter(function(r){return aids.indexOf(r.apartmentId)>=0});
+    title="דוח ליקויים — "+(p?p.name:"פרויקט");
+    subtitle=p?[p.address,p.client].filter(Boolean).join(" · "):"";
+  }else if(scope.type==="building"){
+    var b=getBuilding(scope.id);
+    defects=defectsOfBuilding(scope.id);
+    var baids=apartmentsOf(scope.id).map(function(a){return a.id});
+    reports=state.reports.filter(function(r){return baids.indexOf(r.apartmentId)>=0});
+    title="דוח ליקויים — "+(b?b.name:"בניין");
+    var bp=b?getProject(b.projectId):null;
+    subtitle=bp?bp.name:"";
+  }else if(scope.type==="apartment"){
+    var a=getApartment(scope.id);
+    defects=defectsOfApartment(scope.id);
+    reports=state.reports.filter(function(r){return r.apartmentId===scope.id});
+    title="דוח בדיקה וליקויים — דירה "+(a?a.number:"");
+    subtitle=a?apartmentPath(a):"";
+  }else if(scope.type==="defect"){
+    var d=getDefect(scope.id);
+    defects=d?[d]:[];
+    title="ליקוי — "+(d?d.title:"");
+    var da=d?getApartment(d.apartmentId):null;
+    subtitle=da?apartmentPath(da):"";
+  }else if(scope.type==="report"){
+    var r=getReport(scope.id);
+    reports=r?[r]:[];
+    defects=r?state.defects.filter(function(x){
+      return r.items.some(function(i){return i.defectId===x.id});
+    }):[];
+    title="דוח בדיקה — "+(r?r.templateName:"");
+    var ra=r?getApartment(r.apartmentId):null;
+    subtitle=ra?apartmentPath(ra):"";
+  }
+  defects=defects.slice().sort(defectSort);
+  return {title:title,subtitle:subtitle,defects:defects,reports:reports,
+    date:todayISO(),counts:counts(defects)};
+}
+function defectRow(d,i){
+  var a=getApartment(d.apartmentId);
+  return {
+    num:i+1,
+    location:a?apartmentPath(a):"",
+    room:d.room||"",
+    title:d.title||"",
+    description:d.description||"",
+    category:d.category||"",
+    severity:sevOf(d.severity).label,
+    status:statusOf(d.status).label+(isOverdue(d)?" (באיחור)":""),
+    assignee:d.assignee||"",
+    due:d.dueDate?fmtDate(d.dueDate):"",
+    created:fmtDate(new Date(d.createdAt).toISOString()),
+    tags:(d.tags||[]).join(", "),
+    photos:(d.photoIds||[]).length
+  };
+}
+function openExport(type,id){
+  currentScope={type:type,id:id||""};
+  var data=collectScope(currentScope);
+  openModal("<h2>📤 ייצוא ושיתוף</h2>"+
+    "<p class=\"bold\">"+esc(data.title)+"</p>"+
+    (data.subtitle?'<p class="muted small">'+esc(data.subtitle)+"</p>":"")+
+    '<p class="muted small mb">'+data.defects.length+" ליקויים · "+data.reports.length+" דוחות בדיקה · "+fmtDate(data.date)+"</p>"+
+    '<div class="export-grid">'+
+    '<button class="btn primary" onclick="exportWord()">📄 Word<span class="s">קובץ .docx עם תמונות</span></button>'+
+    '<button class="btn green" onclick="exportExcel()">📊 Excel<span class="s">קובץ .xlsx למעקב</span></button>'+
+    '<button class="btn" onclick="exportPrint()">🖨 PDF / הדפסה<span class="s">תצוגת הדפסה נקייה</span></button>'+
+    '<button class="btn" onclick="exportWhatsApp()">💬 וואטסאפ<span class="s">שליחה כטקסט</span></button>'+
+    "</div>"+
+    '<button class="btn block" onclick="copySummaryText()">📋 העתק סיכום כטקסט</button>');
+}
+function summaryText(data){
+  var lines=[];
+  lines.push(data.title);
+  if(data.subtitle) lines.push(data.subtitle);
+  lines.push("תאריך: "+fmtDate(data.date));
+  if(settings.inspector) lines.push("מפקח: "+settings.inspector+(settings.company?" · "+settings.company:""));
+  var c=data.counts;
+  lines.push("סיכום: "+c.total+" ליקויים · טרם טופלו "+c.active+" · ממתינים לאישור "+c.waiting+
+    " · טופלו "+c.done+(c.overdue?" · באיחור "+c.overdue:""));
+  lines.push("");
+  data.defects.slice(0,60).forEach(function(d,i){
+    var r=defectRow(d,i);
+    lines.push((i+1)+". ["+r.status+"] "+r.title);
+    lines.push("   "+r.location+(r.room?" · "+r.room:"")+" · חומרה: "+r.severity+
+      (r.assignee?" · אחראי: "+r.assignee:"")+(r.due?" · יעד: "+r.due:""));
+    if(r.description) lines.push("   "+r.description);
+  });
+  if(data.defects.length>60) lines.push("…ועוד "+(data.defects.length-60)+" ליקויים בקובץ המלא (Word/Excel).");
+  return lines.join("\n");
+}
+function exportWhatsApp(){
+  var data=collectScope(currentScope);
+  var text=summaryText(data);
+  window.open("https://wa.me/?text="+encodeURIComponent(text),"_blank");
+}
+function copySummaryText(){
+  var text=summaryText(collectScope(currentScope));
+  function done(){toast("הסיכום הועתק — אפשר להדביק בוואטסאפ או במייל")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallbackCopy(text);done()});
+  }else{fallbackCopy(text);done()}
+}
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");
+  ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy")}catch(e){}
+  ta.remove();
+}
+
+/* ---------- ZIP writer (stored) ---------- */
+var CRC_TABLE=null;
+function crc32(bytes){
+  if(!CRC_TABLE){
+    CRC_TABLE=[];
+    for(var n=0;n<256;n++){
+      var c=n;
+      for(var k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);
+      CRC_TABLE[n]=c>>>0;
+    }
+  }
+  var crc=0xFFFFFFFF;
+  for(var i=0;i<bytes.length;i++) crc=CRC_TABLE[(crc^bytes[i])&0xFF]^(crc>>>8);
+  return (crc^0xFFFFFFFF)>>>0;
+}
+function zipStore(files){
+  /* files: [{name, data:Uint8Array}] */
+  var enc=new TextEncoder();
+  var chunks=[], central=[], offset=0;
+  var now=new Date();
+  var dosTime=((now.getHours()&31)<<11)|((now.getMinutes()&63)<<5)|((Math.floor(now.getSeconds()/2))&31);
+  var dosDate=(((Math.max(1980,now.getFullYear())-1980)&127)<<9)|(((now.getMonth()+1)&15)<<5)|(now.getDate()&31);
+  files.forEach(function(f){
+    var nameBytes=enc.encode(f.name);
+    var crc=crc32(f.data), size=f.data.length;
+    var local=new DataView(new ArrayBuffer(30));
+    local.setUint32(0,0x04034b50,true);
+    local.setUint16(4,20,true);
+    local.setUint16(6,0x0800,true); /* UTF-8 names */
+    local.setUint16(8,0,true);      /* stored */
+    local.setUint16(10,dosTime,true);
+    local.setUint16(12,dosDate,true);
+    local.setUint32(14,crc,true);
+    local.setUint32(18,size,true);
+    local.setUint32(22,size,true);
+    local.setUint16(26,nameBytes.length,true);
+    local.setUint16(28,0,true);
+    chunks.push(new Uint8Array(local.buffer),nameBytes,f.data);
+
+    var cen=new DataView(new ArrayBuffer(46));
+    cen.setUint32(0,0x02014b50,true);
+    cen.setUint16(4,20,true);
+    cen.setUint16(6,20,true);
+    cen.setUint16(8,0x0800,true);
+    cen.setUint16(10,0,true);
+    cen.setUint16(12,dosTime,true);
+    cen.setUint16(14,dosDate,true);
+    cen.setUint32(16,crc,true);
+    cen.setUint32(20,size,true);
+    cen.setUint32(24,size,true);
+    cen.setUint16(28,nameBytes.length,true);
+    cen.setUint32(42,offset,true);
+    central.push(new Uint8Array(cen.buffer),nameBytes);
+    offset+=30+nameBytes.length+size;
+  });
+  var centralSize=central.reduce(function(s,c){return s+c.length},0);
+  var end=new DataView(new ArrayBuffer(22));
+  end.setUint32(0,0x06054b50,true);
+  end.setUint16(8,files.length,true);
+  end.setUint16(10,files.length,true);
+  end.setUint32(12,centralSize,true);
+  end.setUint32(16,offset,true);
+  return new Blob(chunks.concat(central,[new Uint8Array(end.buffer)]),
+    {type:"application/octet-stream"});
+}
+function utf8(s){return new TextEncoder().encode(s)}
+function xesc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]})
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,"");
+}
+
+/* ---------- Word (.docx) ---------- */
+function wRun(text,opts){
+  opts=opts||{};
+  var rPr="<w:rPr>"+
+    (opts.bold?"<w:b/><w:bCs/>":"")+
+    (opts.size?'<w:sz w:val="'+opts.size+'"/><w:szCs w:val="'+opts.size+'"/>':"")+
+    (opts.color?'<w:color w:val="'+opts.color+'"/>':"")+
+    '<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>'+
+    "<w:rtl/></w:rPr>";
+  var parts=String(text==null?"":text).split("\n");
+  var body=parts.map(function(p,i){
+    return (i>0?"<w:br/>":"")+'<w:t xml:space="preserve">'+xesc(p)+"</w:t>";
+  }).join("");
+  return "<w:r>"+rPr+body+"</w:r>";
+}
+function wPara(text,opts){
+  opts=opts||{};
+  var pPr="<w:pPr><w:bidi/>"+
+    '<w:jc w:val="'+(opts.align||"right")+'"/>'+
+    (opts.spaceAfter!=null?'<w:spacing w:after="'+opts.spaceAfter+'"/>':"")+
+    (opts.shading?'<w:shd w:val="clear" w:fill="'+opts.shading+'"/>':"")+
+    "</w:pPr>";
+  return "<w:p>"+pPr+wRun(text,opts)+"</w:p>";
+}
+function wCell(content,opts){
+  opts=opts||{};
+  var tcPr="<w:tcPr>"+
+    (opts.width?'<w:tcW w:w="'+opts.width+'" w:type="dxa"/>':"")+
+    (opts.shading?'<w:shd w:val="clear" w:fill="'+opts.shading+'"/>':"")+
+    "<w:vAlign w:val=\"top\"/></w:tcPr>";
+  return "<w:tc>"+tcPr+content+"</w:tc>";
+}
+function wTable(rows,widths){
+  var borders='<w:tblBorders>'+
+    ["top","left","bottom","right","insideH","insideV"].map(function(b){
+      return '<w:'+b+' w:val="single" w:sz="6" w:color="9DB0C4"/>';
+    }).join("")+"</w:tblBorders>";
+  var grid="<w:tblGrid>"+widths.map(function(w){
+    return '<w:gridCol w:w="'+w+'"/>';
+  }).join("")+"</w:tblGrid>";
+  return "<w:tbl><w:tblPr><w:bidiVisual/>"+borders+
+    '<w:tblW w:w="0" w:type="auto"/></w:tblPr>'+grid+
+    rows.map(function(r){return "<w:tr>"+r.join("")+"</w:tr>"}).join("")+
+    "</w:tbl>"+wPara("",{size:12,spaceAfter:60});
+}
+function wImagePara(relId,wPx,hPx,docPrId){
+  var cx=4300000; /* ~4.7 inch */
+  var cy=Math.round(cx*(hPx&&wPx?hPx/wPx:0.75));
+  if(cy>4300000){cy=4300000;cx=Math.round(cy*(wPx/hPx))}
+  return '<w:p><w:pPr><w:bidi/><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'+
+    '<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0">'+
+    '<wp:extent cx="'+cx+'" cy="'+cy+'"/>'+
+    '<wp:docPr id="'+docPrId+'" name="photo'+docPrId+'"/>'+
+    '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'+
+    '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'+
+    '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'+
+    "<pic:nvPicPr><pic:cNvPr id=\""+docPrId+'" name="photo'+docPrId+'.jpg"/><pic:cNvPicPr/></pic:nvPicPr>'+
+    '<pic:blipFill><a:blip r:embed="'+relId+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'+
+    '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm>'+
+    '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'+
+    "</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>";
+}
+function buildDocx(data,photoMap){
+  /* photoMap: photoId -> {name, relId, w, h, bytes} */
+  var body="";
+  body+=wPara(data.title,{bold:true,size:40,color:"16283C",spaceAfter:40});
+  if(data.subtitle) body+=wPara(data.subtitle,{size:26,color:"64748A",spaceAfter:40});
+  var metaLine="תאריך: "+fmtDate(data.date);
+  if(settings.inspector) metaLine+=" · מפקח: "+settings.inspector;
+  if(settings.company) metaLine+=" · "+settings.company;
+  if(settings.phone) metaLine+=" · "+settings.phone;
+  body+=wPara(metaLine,{size:22,color:"64748A",spaceAfter:160});
+  var c=data.counts;
+  body+=wPara("סיכום",{bold:true,size:30,color:"16283C",spaceAfter:80});
+  body+=wTable([
+    [wCell(wPara("סה״כ ליקויים",{bold:true,size:22}),{shading:"E8EDF2"}),
+     wCell(wPara("פתוחים",{bold:true,size:22}),{shading:"FDE8EA"}),
+     wCell(wPara("בטיפול",{bold:true,size:22}),{shading:"FDF0E0"}),
+     wCell(wPara("ממתינים לאישור",{bold:true,size:22}),{shading:"ECE7FA"}),
+     wCell(wPara("תוקנו ואושרו",{bold:true,size:22}),{shading:"E2F4EC"}),
+     wCell(wPara("באיחור",{bold:true,size:22}),{shading:"FDE8EA"})],
+    [wCell(wPara(String(c.total),{size:26,bold:true})),
+     wCell(wPara(String(c.open),{size:26})),
+     wCell(wPara(String(c.progress),{size:26})),
+     wCell(wPara(String(c.waiting),{size:26})),
+     wCell(wPara(String(c.done),{size:26})),
+     wCell(wPara(String(c.overdue),{size:26}))]
+  ],[1500,1500,1500,1800,1800,1400]);
+
+  if(data.defects.length){
+    body+=wPara("רשימת ליקויים",{bold:true,size:30,color:"16283C",spaceAfter:80});
+    var head=["#","ליקוי","מיקום","חומרה","סטטוס","אחראי","יעד"].map(function(t){
+      return wCell(wPara(t,{bold:true,size:20,color:"FFFFFF"}),{shading:"16283C"});
+    });
+    var rows=[head];
+    data.defects.forEach(function(d,i){
+      var r=defectRow(d,i);
+      rows.push([
+        wCell(wPara(String(r.num),{size:20})),
+        wCell(wPara(r.title,{size:20,bold:true})),
+        wCell(wPara(r.location+(r.room?" · "+r.room:""),{size:19})),
+        wCell(wPara(r.severity,{size:20})),
+        wCell(wPara(r.status,{size:20})),
+        wCell(wPara(r.assignee||"—",{size:20})),
+        wCell(wPara(r.due||"—",{size:20}))
+      ]);
+    });
+    body+=wTable(rows,[450,2700,2400,1050,1400,1300,1000]);
+
+    body+=wPara("פירוט ליקויים ותמונות",{bold:true,size:30,color:"16283C",spaceAfter:80});
+    data.defects.forEach(function(d,i){
+      var r=defectRow(d,i);
+      body+=wPara((i+1)+". "+r.title,{bold:true,size:27,color:"16283C",spaceAfter:40,shading:"EEF1F5"});
+      body+=wPara("מיקום: "+r.location+(r.room?" · "+r.room:"")+
+        " | קטגוריה: "+(r.category||"—")+" | חומרה: "+r.severity+
+        " | סטטוס: "+r.status,{size:21,spaceAfter:30});
+      body+=wPara("אחראי: "+(r.assignee||"לא שויך")+" | נפתח: "+r.created+
+        (r.due?" | יעד: "+r.due:"")+(r.tags?" | תגיות: "+r.tags:""),{size:21,spaceAfter:30});
+      if(r.description) body+=wPara(r.description,{size:22,spaceAfter:60});
+      (d.photoIds||[]).forEach(function(pid){
+        var ph=photoMap[pid];
+        if(ph){
+          var kind=(d.photoKinds&&d.photoKinds[pid])==="after"?"אחרי":"לפני";
+          body+=wPara("תמונה ("+kind+"):",{size:20,color:"64748A",spaceAfter:20});
+          body+=wImagePara(ph.relId,ph.w,ph.h,ph.docPrId);
+        }
+      });
+      if(d.history&&d.history.length){
+        body+=wPara("מעקב:",{bold:true,size:21,spaceAfter:20});
+        d.history.forEach(function(hx){
+          body+=wPara("• "+hx.text+" ("+fmtDateTime(hx.at)+")",{size:20,spaceAfter:15});
+        });
+      }
+      body+=wPara("",{size:14,spaceAfter:120});
+    });
+  }else{
+    body+=wPara("אין ליקויים בהיקף זה.",{size:24});
+  }
+
+  if(data.reports.length){
+    body+=wPara("דוחות בדיקה (צ׳קליסטים)",{bold:true,size:30,color:"16283C",spaceAfter:80});
+    data.reports.forEach(function(r){
+      var a=getApartment(r.apartmentId);
+      body+=wPara(r.templateName+" — "+(a?apartmentPath(a):"")+" · "+fmtDate(r.date)+
+        (r.inspector?" · "+r.inspector:"")+" · "+(r.status||"טיוטה"),
+        {bold:true,size:25,color:"16283C",spaceAfter:50,shading:"EEF1F5"});
+      var resultLabel={ok:"✓ תקין",bad:"✕ ליקוי",na:"לא רלוונטי",skip:"לא נבדק","":"—"};
+      var rows=[[wCell(wPara("סעיף",{bold:true,size:20,color:"FFFFFF"}),{shading:"16283C"}),
+                 wCell(wPara("תוצאה",{bold:true,size:20,color:"FFFFFF"}),{shading:"16283C"}),
+                 wCell(wPara("הערה",{bold:true,size:20,color:"FFFFFF"}),{shading:"16283C"})]];
+      r.items.forEach(function(item){
+        rows.push([
+          wCell(wPara(item.cat+": "+item.text,{size:20})),
+          wCell(wPara(resultLabel[item.result||""]||"—",{size:20,bold:item.result==="bad"})),
+          wCell(wPara(item.note||"",{size:20}))
+        ]);
+      });
+      body+=wTable(rows,[5600,1600,3100]);
+      if(r.summary) body+=wPara("סיכום: "+r.summary,{size:22,spaceAfter:120});
+    });
+  }
+  body+=wPara("חתימת המפקח: ______________________    תאריך: "+fmtDate(data.date),
+    {size:22,spaceAfter:60});
+
+  var documentXml='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '+
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+    "<w:body>"+body+
+    '<w:sectPr><w:bidi/><w:pgSz w:w="11906" w:h="16838"/>'+
+    '<w:pgMar w:top="900" w:right="900" w:bottom="900" w:left="900"/></w:sectPr>'+
+    "</w:body></w:document>";
+
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'+
+    "</Relationships>";
+  var docRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    Object.keys(photoMap).map(function(pid){
+      var ph=photoMap[pid];
+      return '<Relationship Id="'+ph.relId+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/'+ph.name+'"/>';
+    }).join("")+"</Relationships>";
+  var contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    '<Default Extension="jpg" ContentType="image/jpeg"/>'+
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'+
+    "</Types>";
+
+  var files=[
+    {name:"[Content_Types].xml",data:utf8(contentTypes)},
+    {name:"_rels/.rels",data:utf8(rels)},
+    {name:"word/document.xml",data:utf8(documentXml)},
+    {name:"word/_rels/document.xml.rels",data:utf8(docRels)}
+  ];
+  Object.keys(photoMap).forEach(function(pid){
+    files.push({name:"word/media/"+photoMap[pid].name,data:photoMap[pid].bytes});
+  });
+  var blob=zipStore(files);
+  return new Blob([blob],{type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+function exportWord(){
+  var data=collectScope(currentScope);
+  toast("מכין קובץ Word…");
+  var photoIds=[];
+  data.defects.forEach(function(d){(d.photoIds||[]).forEach(function(pid){
+    if(photoIds.indexOf(pid)<0&&photoIds.length<60) photoIds.push(pid);
+  })});
+  Promise.all(photoIds.map(function(pid){return photoGet(pid).catch(function(){return null})}))
+  .then(function(recs){
+    var jobs=recs.map(function(rec,i){
+      if(!rec||!rec.blob) return Promise.resolve(null);
+      return rec.blob.arrayBuffer().then(function(buf){
+        return {pid:photoIds[i],bytes:new Uint8Array(buf),w:rec.w||1200,h:rec.h||900};
+      });
+    });
+    return Promise.all(jobs);
+  }).then(function(list){
+    var photoMap={}, n=0;
+    list.forEach(function(item){
+      if(!item) return;
+      n++;
+      photoMap[item.pid]={name:"image"+n+".jpg",relId:"rId"+(10+n),
+        docPrId:n,w:item.w,h:item.h,bytes:item.bytes};
+    });
+    var blob=buildDocx(data,photoMap);
+    shareOrDownload(blob,safeName(data.title)+"-"+data.date+".docx");
+    closeModal();
+  }).catch(function(e){
+    toast("ייצוא Word נכשל: "+e.message,true);
+  });
+}
+
+/* ---------- Excel (.xlsx) ---------- */
+function colName(n){
+  var s="";
+  n++;
+  while(n>0){var m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}
+  return s;
+}
+function sheetXml(rows,widths){
+  var cols="<cols>"+widths.map(function(w,i){
+    return '<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>';
+  }).join("")+"</cols>";
+  var body=rows.map(function(row,r){
+    var cells=row.map(function(val,c){
+      var ref=colName(c)+(r+1);
+      var style=r===0?' s="1"':' s="2"';
+      if(typeof val==="number")
+        return '<c r="'+ref+'"'+style+'><v>'+val+"</v></c>";
+      return '<c r="'+ref+'"'+style+' t="inlineStr"><is><t xml:space="preserve">'+
+        xesc(val==null?"":val)+"</t></is></c>";
+    }).join("");
+    return '<row r="'+(r+1)+'"'+(r===0?' ht="30" customHeight="1"':"")+">"+cells+"</row>";
+  }).join("");
+  return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<sheetViews><sheetView workbookViewId="0" rightToLeft="1">'+
+    '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/>'+
+    "</sheetView></sheetViews>"+cols+
+    "<sheetData>"+body+"</sheetData>"+
+    (rows.length>1?'<autoFilter ref="A1:'+colName(widths.length-1)+rows.length+'"/>':"")+
+    "</worksheet>";
+}
+function buildXlsx(data){
+  var c=data.counts;
+  var summaryRows=[
+    ["שדה","ערך"],
+    ["כותרת",data.title],
+    ["היקף",data.subtitle||""],
+    ["תאריך",fmtDate(data.date)],
+    ["מפקח",settings.inspector||""],
+    ["חברה",settings.company||""],
+    ["טלפון",settings.phone||""],
+    ["סה״כ ליקויים",c.total],
+    ["פתוחים",c.open],
+    ["בטיפול",c.progress],
+    ["ממתינים לאישור",c.waiting],
+    ["תוקנו ואושרו",c.done],
+    ["נדחו",c.rejected],
+    ["באיחור",c.overdue],
+    ["אחוז טיפול",c.pct+"%"]
+  ];
+  var defectRows=[["#","ליקוי","תיאור","מיקום","חדר","קטגוריה","חומרה","סטטוס",
+    "אחראי לטיפול","תאריך יעד","נפתח","תגיות","תמונות"]];
+  data.defects.forEach(function(d,i){
+    var r=defectRow(d,i);
+    defectRows.push([r.num,r.title,r.description,r.location,r.room,r.category,
+      r.severity,r.status,r.assignee,r.due,r.created,r.tags,r.photos]);
+  });
+  var reportRows=[["דוח בדיקה","מיקום","תאריך","מפקח","קטגוריה","סעיף","תוצאה","הערה"]];
+  var resultLabel={ok:"תקין",bad:"ליקוי",na:"לא רלוונטי",skip:"לא נבדק","":""};
+  data.reports.forEach(function(r){
+    var a=getApartment(r.apartmentId);
+    r.items.forEach(function(item){
+      reportRows.push([r.templateName,a?apartmentPath(a):"",fmtDate(r.date),
+        r.inspector||"",item.cat,item.text,resultLabel[item.result||""]||"",item.note||""]);
+    });
+  });
+
+  var sheets=[
+    {name:"סיכום",xml:sheetXml(summaryRows,[26,60])},
+    {name:"ליקויים",xml:sheetXml(defectRows,[6,38,44,34,16,18,12,16,18,14,14,20,10])},
+    {name:"צקליסטים",xml:sheetXml(reportRows,[24,34,13,16,18,52,14,30])}
+  ];
+  var contentTypes='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+
+    sheets.map(function(s,i){
+      return '<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+    }).join("")+"</Types>";
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'+
+    "</Relationships>";
+  var workbook='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '+
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+    '<bookViews><workbookView rightToLeft="1"/></bookViews><sheets>'+
+    sheets.map(function(s,i){
+      return '<sheet name="'+xesc(s.name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';
+    }).join("")+"</sheets></workbook>";
+  var wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    sheets.map(function(s,i){
+      return '<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>';
+    }).join("")+
+    '<Relationship Id="rId'+(sheets.length+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+
+    "</Relationships>";
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<fonts count="2">'+
+    '<font><sz val="11"/><name val="Arial"/></font>'+
+    '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font>'+
+    "</fonts>"+
+    '<fills count="3"><fill><patternFill patternType="none"/></fill>'+
+    '<fill><patternFill patternType="gray125"/></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FF16283C"/></patternFill></fill></fills>'+
+    '<borders count="2"><border/><border>'+
+    ["left","right","top","bottom"].map(function(b){
+      return '<'+b+' style="thin"><color rgb="FFD9E1EA"/></'+b+">";
+    }).join("")+"</border></borders>"+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="3">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center" wrapText="1"/></xf>'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="top" wrapText="1"/></xf>'+
+    "</cellXfs></styleSheet>";
+
+  var files=[
+    {name:"[Content_Types].xml",data:utf8(contentTypes)},
+    {name:"_rels/.rels",data:utf8(rels)},
+    {name:"xl/workbook.xml",data:utf8(workbook)},
+    {name:"xl/_rels/workbook.xml.rels",data:utf8(wbRels)},
+    {name:"xl/styles.xml",data:utf8(styles)}
+  ];
+  sheets.forEach(function(s,i){
+    files.push({name:"xl/worksheets/sheet"+(i+1)+".xml",data:utf8(s.xml)});
+  });
+  var blob=zipStore(files);
+  return new Blob([blob],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+}
+function exportExcel(){
+  var data=collectScope(currentScope);
+  try{
+    var blob=buildXlsx(data);
+    shareOrDownload(blob,safeName(data.title)+"-"+data.date+".xlsx");
+    closeModal();
+  }catch(e){toast("ייצוא Excel נכשל: "+e.message,true)}
+}
+
+/* ---------- print / PDF ---------- */
+function exportPrint(){
+  var data=collectScope(currentScope);
+  var c=data.counts;
+  var h="<h1>"+esc(data.title)+"</h1>"+
+    (data.subtitle?"<div>"+esc(data.subtitle)+"</div>":"")+
+    "<div>תאריך: "+fmtDate(data.date)+
+    (settings.inspector?" · מפקח: "+esc(settings.inspector):"")+
+    (settings.company?" · "+esc(settings.company):"")+
+    (settings.phone?" · "+esc(settings.phone):"")+"</div>"+
+    "<h2>סיכום</h2><table><tr><th>סה״כ</th><th>פתוחים</th><th>בטיפול</th><th>ממתינים לאישור</th><th>תוקנו ואושרו</th><th>באיחור</th></tr>"+
+    "<tr><td>"+c.total+"</td><td>"+c.open+"</td><td>"+c.progress+"</td><td>"+c.waiting+"</td><td>"+c.done+"</td><td>"+c.overdue+"</td></tr></table>";
+  if(data.defects.length){
+    h+="<h2>רשימת ליקויים</h2><table><tr><th>#</th><th>ליקוי</th><th>מיקום</th><th>חומרה</th><th>סטטוס</th><th>אחראי</th><th>יעד</th></tr>"+
+      data.defects.map(function(d,i){
+        var r=defectRow(d,i);
+        return "<tr><td>"+r.num+"</td><td><b>"+esc(r.title)+"</b></td><td>"+esc(r.location+(r.room?" · "+r.room:""))+
+          "</td><td>"+esc(r.severity)+"</td><td>"+esc(r.status)+"</td><td>"+esc(r.assignee||"—")+
+          "</td><td>"+esc(r.due||"—")+"</td></tr>";
+      }).join("")+"</table>";
+    h+="<h2>פירוט ותמונות</h2>"+data.defects.map(function(d,i){
+      var r=defectRow(d,i);
+      return '<div class="defect"><h3>'+(i+1)+". "+esc(r.title)+"</h3>"+
+        "<div>"+esc(r.location+(r.room?" · "+r.room:""))+" | "+esc(r.category||"")+
+        " | חומרה: "+esc(r.severity)+" | סטטוס: "+esc(r.status)+
+        " | אחראי: "+esc(r.assignee||"לא שויך")+(r.due?" | יעד: "+esc(r.due):"")+"</div>"+
+        (r.description?"<p>"+esc(r.description)+"</p>":"")+
+        (d.photoIds||[]).map(function(pid){
+          var kind=(d.photoKinds&&d.photoKinds[pid])==="after"?"אחרי":"לפני";
+          return '<img data-photo="'+pid+'" alt="תמונה ('+kind+')">';
+        }).join("")+"</div>";
+    }).join("");
+  }else{
+    h+="<p>אין ליקויים בהיקף זה.</p>";
+  }
+  if(data.reports.length){
+    h+="<h2>דוחות בדיקה</h2>"+data.reports.map(function(r){
+      var a=getApartment(r.apartmentId);
+      var resultLabel={ok:"✓ תקין",bad:"✕ ליקוי",na:"לא רלוונטי",skip:"לא נבדק","":"—"};
+      return "<h3>"+esc(r.templateName)+" — "+esc(a?apartmentPath(a):"")+" · "+fmtDate(r.date)+"</h3>"+
+        "<table><tr><th>סעיף</th><th>תוצאה</th><th>הערה</th></tr>"+
+        r.items.map(function(item){
+          return "<tr><td>"+esc(item.cat+": "+item.text)+"</td><td>"+
+            esc(resultLabel[item.result||""]||"—")+"</td><td>"+esc(item.note||"")+"</td></tr>";
+        }).join("")+"</table>"+
+        (r.summary?"<p><b>סיכום:</b> "+esc(r.summary)+"</p>":"");
+    }).join("");
+  }
+  h+="<p style=\"margin-top:26px\">חתימת המפקח: ______________________&nbsp;&nbsp; תאריך: "+fmtDate(data.date)+"</p>";
+  var area=$("#printArea");
+  area.innerHTML=h;
+  printPreviewHTML=h;
+  closeModal();
+  go({name:"print"});
+}
+function viewPrint(){
+  return '<div class="fab-row">'+
+    '<button class="btn amber" onclick="window.print()">🖨 הדפס / שמור כ־PDF</button>'+
+    '<button class="btn" onclick="goBack()">חזרה</button></div>'+
+    '<p class="muted small mb">בטלפון: לחץ על הכפתור ובחר ״שמור בקבצים״ או שתף. אם ההדפסה לא נפתחת כאן, פתח את הקובץ בדפדפן ונסה שוב.</p>'+
+    '<div class="print-preview" dir="rtl">'+printPreviewHTML+"</div>";
+}
+
+/* ---------- backup ---------- */
+function exportBackup(){
+  toast("מכין גיבוי…");
+  photosAll().then(function(all){
+    return Promise.all(all.map(function(rec){
+      return blobToBase64(rec.blob).then(function(b64){
+        return {id:rec.id,w:rec.w,h:rec.h,createdAt:rec.createdAt,
+          type:rec.blob.type||"image/jpeg",data:b64};
+      }).catch(function(){return null});
+    }));
+  }).then(function(photos){
+    var backup={app:"inspector-standalone",version:1,exportedAt:new Date().toISOString(),
+      state:state,photos:photos.filter(Boolean)};
+    /* settings / API key are deliberately NOT included */
+    var blob=new Blob([JSON.stringify(backup)],{type:"application/json"});
+    shareOrDownload(blob,"גיבוי-מפקח-בנייה-"+todayISO()+".json");
+  }).catch(function(e){toast("הגיבוי נכשל: "+e.message,true)});
+}
+function importBackup(file){
+  file.text().then(function(text){
+    var data=JSON.parse(text);
+    if(!data||data.app!=="inspector-standalone"||!data.state)
+      throw new Error("זה לא קובץ גיבוי של מפקח בנייה");
+    confirmModal("לשחזר את הגיבוי? הנתונים הנוכחיים במכשיר יוחלפו.","שחזר גיבוי",function(){
+      var s=data.state;
+      state={projects:s.projects||[],buildings:s.buildings||[],apartments:s.apartments||[],
+        reports:s.reports||[],defects:s.defects||[],people:s.people||[]};
+      var jobs=(data.photos||[]).map(function(p){
+        var bin=atob(p.data), bytes=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+        return photoPut({id:p.id,w:p.w,h:p.h,createdAt:p.createdAt,
+          blob:new Blob([bytes],{type:p.type||"image/jpeg"})}).catch(function(){});
+      });
+      Promise.all(jobs).then(function(){
+        photoURLCache={};
+        save(); goTab("home"); toast("הגיבוי שוחזר ✔");
+      });
+    });
+  }).catch(function(e){toast("השחזור נכשל: "+e.message,true)});
+}
+
+/* ---------------- init ---------------- */
+document.getElementById("cameraInput").addEventListener("change",function(e){
+  handlePhotoFiles(e.target.files); e.target.value="";
+});
+document.getElementById("galleryInput").addEventListener("change",function(e){
+  handlePhotoFiles(e.target.files); e.target.value="";
+});
+document.getElementById("importInput").addEventListener("change",function(e){
+  if(e.target.files&&e.target.files[0]) importBackup(e.target.files[0]);
+  e.target.value="";
+});
+Promise.all([
+  kvGet("state").catch(function(){storageOK=false;return null}),
+  kvGet("settings").catch(function(){return null})
+]).then(function(vals){
+  if(vals[0]&&typeof vals[0]==="object"){
+    var s=vals[0];
+    state={projects:s.projects||[],buildings:s.buildings||[],apartments:s.apartments||[],
+      reports:s.reports||[],defects:s.defects||[],people:s.people||[]};
+  }
+  if(vals[1]&&typeof vals[1]==="object") settings=Object.assign(settings,vals[1]);
+  render();
+}).catch(function(){
+  storageOK=false; render();
+});
+render();
+
+/* exposed for verification of the offline exporters */
+window.InspectorApp={collectScope:collectScope,buildDocx:buildDocx,buildXlsx:buildXlsx,
+  zipStore:zipStore,summaryText:summaryText,
+  getState:function(){return state}};
+</script>
+</body>
+</html>
